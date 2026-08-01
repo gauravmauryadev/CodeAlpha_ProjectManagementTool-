@@ -33,7 +33,7 @@ function initDiscordBot() {
     ],
   });
 
-  client.once('clientReady', () => {
+  client.once('ready', () => {
     console.log(`🤖 Discord Bot logged in as ${client.user.tag}`);
   });
 

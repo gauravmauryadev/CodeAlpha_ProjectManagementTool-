@@ -59,7 +59,7 @@ const commands = [
 
 const rest = new REST({ version: '10' }).setToken(token);
 
-client.once('clientReady', async () => {
+client.once('ready', async () => {
   console.log(`Logged in as ${client.user.tag}!`);
   try {
     console.log('Started refreshing application (/) commands.');
