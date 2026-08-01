@@ -37,6 +37,12 @@ const commands = [
         required: true
       },
       {
+        name: 'project_id',
+        description: 'The ID of the project to add the task to',
+        type: 3,
+        required: true
+      },
+      {
         name: 'priority',
         description: 'low, medium, or high',
         type: 3,
@@ -46,12 +52,6 @@ const commands = [
           { name: 'Medium', value: 'medium' },
           { name: 'High', value: 'high' }
         ]
-      },
-      {
-        name: 'project_id',
-        description: 'The ID of the project to add the task to',
-        type: 3,
-        required: true
       }
     ]
   }
@@ -59,11 +59,12 @@ const commands = [
 
 const rest = new REST({ version: '10' }).setToken(token);
 
-client.on('ready', async () => {
+client.once('clientReady', async () => {
   console.log(`Logged in as ${client.user.tag}!`);
   try {
     console.log('Started refreshing application (/) commands.');
-    await rest.put(Routes.applicationCommands(clientId), { body: commands });
+    const currentClientId = clientId || client.user.id;
+    await rest.put(Routes.applicationCommands(currentClientId), { body: commands });
     console.log('Successfully reloaded application (/) commands.');
   } catch (error) {
     console.error(error);

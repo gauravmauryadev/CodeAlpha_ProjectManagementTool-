@@ -4,6 +4,7 @@ const Project = require('../models/Project');
 const Task = require('../models/Task');
 const auth = require('../middleware/auth');
 const axios = require('axios');
+const User = require('../models/User');
 
 // Configure Discord Settings for a Project
 router.post('/settings/:projectId', auth, async (req, res) => {
@@ -63,14 +64,16 @@ router.post('/bot/create-task', async (req, res) => {
     const project = await Project.findById(projectId);
     if (!project) return res.status(404).json({ message: "Project not found" });
 
+    const user = await User.findOne({ discordId: discordUserId });
+
     const newTask = await Task.create({
       title,
       description: description || `Created via Discord by <@${discordUserId}>`,
       status: 'todo',
       priority: priority || 'medium',
       project: projectId,
-      // Default to project owner if not mapped
-      assignee: project.owner 
+      // Map to Discord user if they are registered, otherwise fallback to project owner
+      assignee: user ? user._id : project.owner 
     });
 
     res.status(201).json({ message: "Task created successfully", task: newTask });
