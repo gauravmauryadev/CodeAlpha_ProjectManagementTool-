@@ -5,7 +5,7 @@ const axios = require('axios');
  * Takes a task title + description and generates smart sub-tasks
  */
 
-const GEMINI_API_URL = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent';
+const GEMINI_API_URL = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent';
 
 /**
  * Generate sub-tasks for a given task using Gemini AI
