@@ -159,7 +159,7 @@ function ProfileContent() {
             </div>
 
             <p className="text-[14px] text-slate-300 leading-relaxed font-medium max-w-3xl mb-8">
-              Pioneering distributed systems at OmniPlan. Focused on building high-performance, resilient cloud architectures. Obsessed with minimalist design and developer experience. Leading the core infrastructure team for Project Horizon.
+              Pioneering distributed systems at Omnidesk. Focused on building high-performance, resilient cloud architectures. Obsessed with minimalist design and developer experience. Leading the core infrastructure team for Project Horizon.
             </p>
 
             <div className="flex items-center gap-8 md:gap-12">

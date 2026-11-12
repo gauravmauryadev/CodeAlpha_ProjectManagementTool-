@@ -65,7 +65,7 @@ export default function AppSidebar({ isOpen, onClose }: AppSidebarProps) {
       <aside
         className={cn(
           // Base styles
-          "fixed left-0 top-0 h-screen bg-[#0A0D14] border-r border-white/5 flex flex-col py-5 shadow-sm z-[60] transition-all duration-300",
+          "fixed left-0 top-0 h-screen bg-[#0d131f] border-r border-slate-800/90 flex flex-col py-5 shadow-sm z-[60] transition-all duration-300",
           // Desktop - always visible expanded
           "md:w-[260px] md:translate-x-0",
           // Mobile - slide in/out
@@ -85,13 +85,11 @@ export default function AppSidebar({ isOpen, onClose }: AppSidebarProps) {
           href="/dashboard"
           onClick={onClose}
           className="flex items-center gap-3 px-6 mb-8 mt-2 transition-transform hover:scale-[1.02]"
-          title="OmniPlan"
+          title="Omnidesk"
         >
-          <div className="flex w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 items-center justify-center shadow-lg shadow-purple-500/20 shrink-0">
-            <span className="text-white font-extrabold text-lg tracking-tighter">OP</span>
-          </div>
+          <img src="/logo.svg" alt="Omnidesk" className="w-10 h-10 rounded-xl shrink-0 shadow-lg" />
           <div className="hidden md:flex flex-col">
-            <span className="text-white font-bold text-xl tracking-tight leading-none">OmniPlan</span>
+            <span className="text-white font-bold text-xl tracking-tight leading-none">Omnidesk</span>
             <span className="text-[9px] font-bold tracking-widest text-slate-500 uppercase mt-1">Enterprise Plan</span>
           </div>
         </Link>
@@ -108,11 +106,11 @@ export default function AppSidebar({ isOpen, onClose }: AppSidebarProps) {
                 className={cn(
                   "w-full h-11 rounded-xl flex items-center gap-3 px-4 transition-all group",
                   isActive
-                    ? "bg-white/5 border border-white/5 text-white font-semibold"
-                    : "text-slate-500 hover:text-slate-200 hover:bg-white/5 font-medium"
+                    ? "bg-[#1e293b] border border-slate-700/80 text-white font-semibold shadow-sm"
+                    : "text-slate-400 hover:text-white hover:bg-[#161f31] font-medium"
                 )}
               >
-                <item.icon className={cn("w-5 h-5 shrink-0", isActive ? "text-indigo-400" : "text-slate-500 group-hover:text-slate-300")} />
+                <item.icon className={cn("w-5 h-5 shrink-0", isActive ? "text-teal-400" : "text-slate-400 group-hover:text-slate-200")} />
                 <span className="text-sm">{item.label}</span>
               </Link>
             );
@@ -126,8 +124,8 @@ export default function AppSidebar({ isOpen, onClose }: AppSidebarProps) {
               className={cn(
                 "w-full h-11 rounded-xl flex items-center gap-3 px-4 transition-all group mt-2",
                 pathname === "/admin"
-                  ? "bg-white/5 border border-white/5 text-white font-semibold"
-                  : "text-slate-500 hover:text-slate-200 hover:bg-white/5 font-medium"
+                  ? "bg-[#1e293b] border border-slate-700/80 text-white font-semibold shadow-sm"
+                  : "text-slate-400 hover:text-white hover:bg-[#161f31] font-medium"
               )}
             >
               <Shield className="w-5 h-5 shrink-0" />
@@ -140,7 +138,7 @@ export default function AppSidebar({ isOpen, onClose }: AppSidebarProps) {
         <div className="px-6 w-full mt-auto flex flex-col gap-3">
           <button
             onClick={() => { useProjectStore.getState().setCreateModalOpen(true); onClose(); }}
-            className="w-full h-12 rounded-xl flex items-center justify-center gap-2 bg-[#6E56CF] hover:bg-[#5C46B6] text-white font-semibold shadow-[0_0_15px_rgba(110,86,207,0.3)] transition-all cursor-pointer"
+            className="w-full h-11 rounded-xl flex items-center justify-center gap-2 bg-teal-400 hover:bg-teal-300 text-slate-950 font-bold shadow-md shadow-teal-500/20 transition-all cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span className="text-sm">New Project</span>
@@ -148,7 +146,7 @@ export default function AppSidebar({ isOpen, onClose }: AppSidebarProps) {
 
           <button
             onClick={() => { logout(); onClose(); }}
-            className="w-full h-11 rounded-xl flex items-center gap-3 px-4 text-slate-500 hover:bg-rose-500/10 hover:text-rose-400 transition-all cursor-pointer font-medium"
+            className="w-full h-11 rounded-xl flex items-center gap-3 px-4 text-slate-400 hover:bg-slate-800 hover:text-white transition-all cursor-pointer font-medium"
           >
             <LogOut className="w-5 h-5 shrink-0" />
             <span className="text-sm">Logout</span>

@@ -58,8 +58,8 @@ const seedData = async () => {
 
     // Create Project
     const project = await Project.create({
-      name: 'OmniPlan Alpha',
-      description: 'The main project board for the OmniPlan release.',
+      name: 'Omnidesk Alpha',
+      description: 'The main project board for the Omnidesk release.',
       workspace: workspace._id,
       owner: adminUser._id,
       members: [adminUser._id, regularUser._id],

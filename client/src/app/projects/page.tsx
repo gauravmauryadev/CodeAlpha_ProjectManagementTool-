@@ -49,7 +49,7 @@ export default function ProjectsPage() {
             <h1 className="text-[32px] md:text-[40px] font-extrabold tracking-tight text-white mb-2">
               Projects
             </h1>
-            <p className="text-[14px] md:text-[15px] font-medium text-slate-400">
+            <p className="text-[14px] md:text-[15px] font-medium text-zinc-400">
               Manage and view all your workspaces and projects.
             </p>
           </div>
@@ -65,13 +65,13 @@ export default function ProjectsPage() {
         {/* Search */}
         <div className="flex flex-col md:flex-row gap-4 mb-8 shrink-0">
           <div className="flex-1 relative">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search projects by name..."
-              className="w-full pl-11 pr-4 py-3 rounded-xl bg-[#12141D] border border-white/5 text-[14px] text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500"
+              className="w-full pl-11 pr-4 py-3 rounded-xl bg-zinc-900 border border-zinc-800 text-[14px] text-white placeholder-zinc-500 focus:outline-none focus:border-indigo-500"
             />
           </div>
         </div>
@@ -83,12 +83,12 @@ export default function ProjectsPage() {
               <Loader2 className="w-8 h-8 text-indigo-500 animate-spin" />
             </div>
           ) : filteredProjects.length === 0 ? (
-            <div className="text-center py-20 bg-[#12141D] border border-white/5 rounded-2xl">
-              <FolderKanban className="w-12 h-12 text-slate-600 mx-auto mb-4 opacity-50" />
-              <p className="text-[14px] font-semibold text-slate-400">
+            <div className="text-center py-20 bg-zinc-900 border border-zinc-800 rounded-2xl">
+              <FolderKanban className="w-12 h-12 text-zinc-600 mx-auto mb-4 opacity-50" />
+              <p className="text-[14px] font-semibold text-zinc-400">
                 No projects found.
               </p>
-              <p className="text-[12px] text-slate-500 mt-1">
+              <p className="text-[12px] text-zinc-500 mt-1">
                 Try a different search or create a new project.
               </p>
             </div>
@@ -112,7 +112,7 @@ export default function ProjectsPage() {
                   <div
                     key={project._id}
                     onClick={() => router.push(`/board/${project._id}`)}
-                    className="group bg-[#12141D] border border-white/5 hover:border-indigo-500/30 rounded-2xl p-6 transition-all duration-300 hover:shadow-2xl hover:shadow-indigo-500/10 cursor-pointer flex flex-col relative overflow-hidden"
+                    className="group bg-zinc-900 border border-zinc-800 hover:border-indigo-500/30 rounded-2xl p-6 transition-all duration-300 hover:shadow-2xl hover:shadow-black/20 cursor-pointer flex flex-col relative overflow-hidden"
                   >
                     {/* Top Section */}
                     <div className="flex items-start justify-between mb-4">
@@ -131,7 +131,7 @@ export default function ProjectsPage() {
                               }
                             }
                           }}
-                          className="w-8 h-8 rounded-lg hover:bg-red-500/10 flex items-center justify-center text-slate-400 hover:text-red-500 transition-colors opacity-0 group-hover:opacity-100"
+                          className="w-8 h-8 rounded-lg hover:bg-red-500/10 flex items-center justify-center text-zinc-400 hover:text-red-500 transition-colors opacity-0 group-hover:opacity-100"
                         >
                           <Trash2 className="w-4 h-4" />
                         </button>
@@ -142,19 +142,19 @@ export default function ProjectsPage() {
                     <h3 className="text-[18px] font-bold text-white mb-2 truncate">
                       {project.name}
                     </h3>
-                    <p className="text-[13px] text-slate-400 line-clamp-2 mb-6 min-h-[40px]">
+                    <p className="text-[13px] text-zinc-400 line-clamp-2 mb-6 min-h-[40px]">
                       {project.description || "No description provided."}
                     </p>
 
                     {/* Stats */}
                     <div className="grid grid-cols-2 gap-4 mb-6">
-                      <div className="flex items-center gap-2 text-slate-400">
+                      <div className="flex items-center gap-2 text-zinc-400">
                         <BarChart className="w-4 h-4" />
                         <span className="text-[12px] font-bold">
                           {progress}% Done
                         </span>
                       </div>
-                      <div className="flex items-center gap-2 text-slate-400">
+                      <div className="flex items-center gap-2 text-zinc-400">
                         <Users className="w-4 h-4" />
                         <span className="text-[12px] font-bold">
                           {project.members?.length || 1} Mem
@@ -163,7 +163,7 @@ export default function ProjectsPage() {
                     </div>
 
                     {/* Footer - Members & Arrow */}
-                    <div className="mt-auto pt-4 border-t border-white/5 flex items-center justify-between">
+                    <div className="mt-auto pt-4 border-t border-zinc-800 flex items-center justify-between">
                       <div className="flex -space-x-2">
                         {project.members?.slice(0, 3).map((m: any, i: number) => {
                           const memberName = typeof m === "object" ? m.name : "U";
@@ -181,12 +181,12 @@ export default function ProjectsPage() {
                           );
                         })}
                         {(project.members?.length || 0) > 3 && (
-                          <div className="w-7 h-7 rounded-full flex items-center justify-center text-[10px] font-bold text-slate-400 bg-[#161925] border-2 border-[#12141D]">
+                          <div className="w-7 h-7 rounded-full flex items-center justify-center text-[10px] font-bold text-zinc-400 bg-zinc-800/50 border-2 border-[#12141D]">
                             +{(project.members?.length || 0) - 3}
                           </div>
                         )}
                       </div>
-                      <ArrowRight className="w-5 h-5 text-slate-500 opacity-0 group-hover:opacity-100 group-hover:text-indigo-400 transition-all -translate-x-2 group-hover:translate-x-0" />
+                      <ArrowRight className="w-5 h-5 text-zinc-500 opacity-0 group-hover:opacity-100 group-hover:text-indigo-400 transition-all -translate-x-2 group-hover:translate-x-0" />
                     </div>
                   </div>
                 );

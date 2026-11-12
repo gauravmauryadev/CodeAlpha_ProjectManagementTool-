@@ -20,7 +20,7 @@ const sendEmail = async (options) => {
 
   // Define the email options
   const message = {
-    from: `${process.env.FROM_NAME || 'OmniPlan'} <${process.env.FROM_EMAIL || process.env.SMTP_EMAIL}>`,
+    from: `${process.env.FROM_NAME || 'Omnidesk'} <${process.env.FROM_EMAIL || process.env.SMTP_EMAIL}>`,
     to: options.email,
     subject: options.subject,
     html: options.html || `<p>${options.message}</p>`

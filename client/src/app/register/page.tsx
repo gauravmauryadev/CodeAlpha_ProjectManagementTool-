@@ -3,10 +3,9 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { Eye, EyeOff, Layers, ArrowRight, Loader2 } from "lucide-react";
+import { Eye, EyeOff, Layers, ArrowRight, Loader2, Check } from "lucide-react";
 import { useAuthStore } from "@/store/useAuthStore";
 import { GoogleLogin } from "@react-oauth/google";
-import FloatingIcons from "@/components/layout/FloatingIcons";
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -27,8 +26,7 @@ export default function RegisterPage() {
       return;
     }
     try {
-      const data = await register(name, email, password);
-      // Auto-login and redirect
+      await register(name, email, password);
       const pendingInvite = sessionStorage.getItem("pendingInvite");
       if (pendingInvite) {
         sessionStorage.removeItem("pendingInvite");
@@ -62,65 +60,51 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="min-h-screen flex bg-slate-50 dark:bg-[#0e0e11] relative overflow-hidden">
-      <FloatingIcons />
-      {/* Left: Branding Panel — Premium Animated */}
-      <div className="hidden lg:flex lg:w-1/2 relative bg-gradient-to-br from-blue-50 via-violet-50 to-purple-50 dark:from-[#0e0e11] dark:via-[#14112c] dark:to-[#0e0e11] items-center justify-center p-12 overflow-hidden">
-        {/* Animated Background Glow Orbs */}
-        <div className="absolute top-[20%] left-[15%] w-[300px] h-[300px] bg-indigo-400/15 rounded-full blur-[100px] animate-float pointer-events-none" />
-        <div className="absolute bottom-[10%] right-[10%] w-[250px] h-[250px] bg-purple-400/15 rounded-full blur-[90px] animate-float pointer-events-none" style={{ animationDelay: "2s" }} />
-        <div className="absolute top-[60%] left-[50%] w-[180px] h-[180px] bg-pink-400/10 rounded-full blur-[70px] animate-float pointer-events-none" style={{ animationDelay: "4s" }} />
+    <div className="min-h-screen flex bg-[#0a0e17] text-slate-100 relative overflow-hidden selection:bg-teal-500/30 selection:text-teal-200">
+      {/* Soft Ambient Illumination */}
+      <div className="absolute top-0 left-1/4 w-[600px] h-[350px] bg-teal-500/10 blur-[130px] pointer-events-none" />
+
+      {/* Left: Branding Panel */}
+      <div className="hidden lg:flex lg:w-1/2 relative bg-[#111827] border-r border-slate-800 items-center justify-center p-12 overflow-hidden">
+        {/* Subtle Ambient Glow */}
+        <div className="absolute top-1/4 left-1/4 w-[350px] h-[350px] bg-teal-500/15 blur-[120px] pointer-events-none" />
 
         <div className="relative z-10 max-w-md flex flex-col items-center text-center">
           {/* Logo */}
-          <div className="flex items-center gap-3 mb-6 animate-fade-in-up">
-            <img src="/logo.png" alt="OmniPlan" className="w-11 h-11 object-contain drop-shadow-sm animate-float" />
-            <span className="text-xl font-bold text-slate-800 dark:text-white">
-              Omni<span className="text-indigo-600">Plan</span>
+          <Link href="/" className="flex items-center gap-3 mb-8 group">
+            <img src="/logo.svg" alt="Omnidesk" className="w-10 h-10 object-contain drop-shadow" />
+            <span className="text-2xl font-bold tracking-tight text-white group-hover:text-teal-300 transition-colors">
+              Omnidesk
             </span>
-          </div>
-
-          {/* Floating Illustration */}
-          <div className="relative mb-8 animate-fade-in-up flex justify-center" style={{ animationDelay: "150ms" }}>
-            {/* Subtle Glow Behind Image */}
-            <div className="absolute inset-0 bg-indigo-500/10 rounded-full blur-3xl scale-110 animate-glow-pulse pointer-events-none" />
-            
-            <img
-              src="/auth-illustration.png"
-              alt="Team Collaboration"
-              className="w-80 h-auto relative z-10 animate-float mix-blend-multiply contrast-125 saturate-110"
-              style={{
-                // Radial gradient mask to fade out the harsh edges of the fake checkerboard seamlessly into the background
-                maskImage: "radial-gradient(circle at center, black 40%, transparent 75%)",
-                WebkitMaskImage: "radial-gradient(circle at center, black 40%, transparent 75%)"
-              }}
-            />
-          </div>
+          </Link>
 
           {/* Headline */}
-          <h2 className="text-3xl font-extrabold leading-tight mb-3 text-slate-900 dark:text-white animate-fade-in-up" style={{ animationDelay: "300ms" }}>
-            Join thousands of
+          <h2 className="text-3xl font-extrabold leading-tight mb-3 text-white">
+            Built for engineering teams
             <br />
-            <span className="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">productive teams.</span>
+            <span className="bg-gradient-to-r from-teal-300 via-cyan-300 to-indigo-300 bg-clip-text text-transparent">that ship without friction.</span>
           </h2>
 
-          <p className="text-slate-500 dark:text-slate-400 leading-relaxed text-sm mb-8 animate-fade-in-up" style={{ animationDelay: "400ms" }}>
-            Create your free workspace in seconds. No credit card required.
-            Start managing projects like a pro today.
+          <p className="text-slate-300 leading-relaxed text-sm mb-8">
+            Create your workspace in seconds. Free tier includes full Kanban boards, encrypted messaging, and HD team video calls.
           </p>
 
-          {/* Animated Feature List */}
-          <div className="space-y-3 w-full animate-fade-in-up" style={{ animationDelay: "500ms" }}>
+          {/* Feature List */}
+          <div className="space-y-3 w-full">
             {[
-              "Unlimited projects on free plan",
-              "Real-time team chat & video calls",
-              "Kanban boards with drag-and-drop",
-            ].map((item, i) => (
-              <div key={item} className="flex items-center gap-3 text-sm text-slate-600 dark:text-slate-300 font-medium bg-white/60 dark:bg-indigo-500/10 backdrop-blur-sm rounded-md px-4 py-2.5 border border-white/80 dark:border-indigo-500/30 shadow-sm hover:shadow-sm hover:border-indigo-200 dark:hover:border-indigo-500/50 hover:-translate-y-0.5 transition-all duration-300" style={{ animationDelay: `${600 + i * 100}ms` }}>
-                <div className="w-5 h-5 rounded-full bg-emerald-100 flex items-center justify-center flex-shrink-0">
-                  <div className="w-2 h-2 rounded-full bg-emerald-500" />
+              "Unlimited personal projects on Free plan",
+              "Real-time team chat & HD video calls",
+              "Sub-50ms drag-and-drop Kanban boards",
+              "Role-based permission & admin governance",
+            ].map((item) => (
+              <div 
+                key={item} 
+                className="flex items-center gap-3 text-xs text-slate-200 font-medium bg-[#1e293b]/80 rounded-xl px-4 py-3 border border-slate-700/80 shadow-sm"
+              >
+                <div className="w-5 h-5 rounded-full bg-teal-500/10 border border-teal-500/30 flex items-center justify-center flex-shrink-0 text-teal-300">
+                  <Check className="w-3 h-3" />
                 </div>
-                {item}
+                <span>{item}</span>
               </div>
             ))}
           </div>
@@ -128,37 +112,37 @@ export default function RegisterPage() {
       </div>
 
       {/* Right: Register Form */}
-      <div className="flex-1 flex items-center justify-center p-6 bg-slate-50 dark:bg-[#0e0e11]">
-        <div className="w-full max-w-md bg-white dark:bg-[#14112c]/45 p-8 rounded-md shadow-sm border border-slate-200 dark:border-white/10">
+      <div className="flex-1 flex items-center justify-center p-6 bg-[#0a0e17]">
+        <div className="w-full max-w-md bg-[#111827] p-8 sm:p-9 rounded-2xl shadow-2xl border border-slate-800">
           <div className="flex items-center gap-2.5 mb-8 lg:hidden">
-            <img src="/logo.png" alt="OmniPlan" className="w-8 h-8 object-contain drop-shadow-sm" />
-            <span className="text-lg font-bold text-slate-800 dark:text-white">
-              Omni<span className="text-indigo-600">Plan</span>
+            <img src="/logo.svg" alt="Omnidesk" className="w-8 h-8 object-contain" />
+            <span className="text-lg font-bold text-white tracking-tight">
+              Omnidesk
             </span>
           </div>
 
-          <h1 className="text-2xl font-black mb-1.5">
-            <span className="bg-gradient-to-r from-red-600 via-rose-500 to-orange-500 bg-clip-text text-transparent animate-text-gradient">Create your account</span>
+          <h1 className="text-2xl font-bold text-white mb-1.5 tracking-tight">
+            Create your account
           </h1>
-          <p className="text-slate-500 dark:text-slate-400 text-sm mb-8">
-            Get started with your free workspace.
+          <p className="text-slate-400 text-xs mb-7">
+            Start collaborating on your projects in seconds.
           </p>
 
           {error && (
-            <div className="mb-6 p-3.5 rounded-md border border-red-200 bg-red-50 text-red-600 text-sm font-medium">
+            <div className="mb-5 p-3 rounded-xl border border-red-500/20 bg-red-500/10 text-red-400 text-xs font-medium">
               {error}
             </div>
           )}
 
           {success && (
-            <div className="mb-6 p-3.5 rounded-md border border-emerald-200 bg-emerald-50 text-emerald-700 text-sm font-medium">
+            <div className="mb-5 p-3 rounded-xl border border-emerald-500/20 bg-emerald-500/10 text-emerald-300 text-xs font-medium">
               {success}
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="space-y-5">
+          <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2">
+              <label className="block text-xs font-medium text-slate-300 mb-1.5">
                 Full Name
               </label>
               <input
@@ -167,26 +151,26 @@ export default function RegisterPage() {
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Gaurav Maurya"
                 required
-                className="w-full px-4 py-3 rounded-md bg-slate-50 dark:bg-[#0e0e11] border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 text-sm transition-colors"
+                className="w-full px-4 py-2.5 rounded-xl bg-[#1e293b] border border-slate-700/80 text-white placeholder-slate-500 focus:outline-none focus:border-teal-400 focus:ring-1 focus:ring-teal-400 text-sm transition-all"
               />
             </div>
 
             <div>
-              <label className="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2">
-                Email
+              <label className="block text-xs font-medium text-slate-300 mb-1.5">
+                Work Email
               </label>
               <input
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="you@example.com"
+                placeholder="gaurav@company.com"
                 required
-                className="w-full px-4 py-3 rounded-md bg-slate-50 dark:bg-[#0e0e11] border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 text-sm transition-colors"
+                className="w-full px-4 py-2.5 rounded-xl bg-[#1e293b] border border-slate-700/80 text-white placeholder-slate-500 focus:outline-none focus:border-teal-400 focus:ring-1 focus:ring-teal-400 text-sm transition-all"
               />
             </div>
 
             <div>
-              <label className="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2">
+              <label className="block text-xs font-medium text-slate-300 mb-1.5">
                 Password
               </label>
               <div className="relative">
@@ -194,19 +178,19 @@ export default function RegisterPage() {
                   type={showPassword ? "text" : "password"}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Minimum 6 characters"
+                  placeholder="Min. 6 characters"
                   required
-                  className="w-full px-4 py-3 rounded-md bg-slate-50 dark:bg-[#0e0e11] border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 text-sm pr-12 transition-colors"
+                  className="w-full px-4 pr-11 py-2.5 rounded-xl bg-[#1e293b] border border-slate-700/80 text-white placeholder-slate-500 focus:outline-none focus:border-teal-400 focus:ring-1 focus:ring-teal-400 text-sm transition-all"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition-colors"
+                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-200 transition-colors"
                 >
                   {showPassword ? (
-                    <EyeOff className="w-4.5 h-4.5" />
+                    <EyeOff className="w-4 h-4" />
                   ) : (
-                    <Eye className="w-4.5 h-4.5" />
+                    <Eye className="w-4 h-4" />
                   )}
                 </button>
               </div>
@@ -215,41 +199,42 @@ export default function RegisterPage() {
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full py-3 rounded-md bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm shadow-indigo-600/20 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 transition-all cursor-pointer"
+              className="w-full py-3 rounded-xl bg-teal-400 hover:bg-teal-300 text-slate-950 text-sm font-bold shadow-md shadow-teal-500/20 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 transition-all cursor-pointer mt-2"
             >
               {isLoading ? (
-                <Loader2 className="w-4 h-4 animate-spin" />
+                <Loader2 className="w-4 h-4 animate-spin text-slate-950" />
               ) : (
                 <>
-                  Create Account
+                  Get Started
                   <ArrowRight className="w-4 h-4" />
                 </>
               )}
             </button>
 
             <div className="relative flex py-2 items-center">
-              <div className="flex-grow border-t border-slate-200 dark:border-white/10"></div>
-              <span className="flex-shrink-0 mx-4 text-slate-400 text-xs font-medium uppercase tracking-wider">Or continue with</span>
-              <div className="flex-grow border-t border-slate-200 dark:border-white/10"></div>
+              <div className="flex-grow border-t border-slate-800"></div>
+              <span className="flex-shrink-0 mx-3 text-slate-400 text-[10px] font-semibold uppercase tracking-wider">Or continue with</span>
+              <div className="flex-grow border-t border-slate-800"></div>
             </div>
 
-            <div className="flex justify-center">
+            <div className="flex justify-center bg-[#1e293b] border border-slate-700/80 rounded-xl overflow-hidden hover:bg-slate-800 transition-colors">
               <GoogleLogin
                 onSuccess={handleGoogleSuccess}
                 onError={() => setError("Google login failed")}
-                theme="outline"
+                theme="filled_black"
                 shape="rectangular"
                 text="continue_with"
                 size="large"
+                width="350"
               />
             </div>
           </form>
 
-          <p className="mt-8 text-center text-sm text-slate-600 dark:text-slate-400">
+          <p className="mt-6 text-center text-xs text-slate-400">
             Already have an account?{" "}
             <Link
               href="/login"
-              className="text-indigo-600 hover:text-indigo-700 font-semibold hover:underline"
+              className="text-teal-400 hover:text-teal-300 hover:underline font-bold"
             >
               Sign in
             </Link>

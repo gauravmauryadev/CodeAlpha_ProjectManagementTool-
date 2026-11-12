@@ -1,6 +1,6 @@
 <div align="center">
-  <img src="./client/public/logo.png" alt="OmniPlan Logo" width="120" />
-  <h1>OmniPlan</h1>
+  <img src="./client/public/logo.png" alt="Omnidesk Logo" width="120" />
+  <h1>Omnidesk</h1>
   <p><strong>The Ultimate Collaborative Project Management Tool</strong></p>
   <p>Built for the <strong>CodeAlpha Full Stack Development Internship</strong> (Task 3).</p>
 </div>
@@ -9,7 +9,7 @@
 
 ## 🚀 Overview
 
-**OmniPlan** (formerly Project Planner/AlphaBoard) is an enterprise-grade SaaS project management application. It combines robust Kanban board task management with real-time team collaboration tools, including Discord-style chat and HD video calls, all packaged within a premium, high-fidelity user interface.
+**Omnidesk** (formerly Project Planner/AlphaBoard) is an enterprise-grade SaaS project management application. It combines robust Kanban board task management with real-time team collaboration tools, including Discord-style chat and HD video calls, all packaged within a premium, high-fidelity user interface.
 
 ## ✨ Key Features
 

@@ -167,39 +167,39 @@ export default function DashboardPage() {
               <h1 className="text-[40px] md:text-[48px] font-extrabold text-white tracking-tight leading-[1.1] mb-3">
                 {(() => { const h = new Date().getHours(); return h < 12 ? 'Good Morning' : h < 17 ? 'Good Afternoon' : 'Good Evening'; })()},<br/>{user?.name?.split(" ")[0] || "Alex"}.
               </h1>
-              <p className="text-slate-400 text-sm md:text-base max-w-md font-medium">
+              <p className="text-zinc-400 text-sm md:text-base max-w-md font-medium">
                 You have <span className="text-indigo-400 font-bold">{allTasks.filter(t => t.status !== 'done').length} tasks</span> to complete today across <span className="text-indigo-400 font-bold">{projects.length} active projects</span>.
               </p>
             </div>
             
             {/* Quick Stats */}
             <div className="flex flex-wrap gap-4 w-full xl:w-auto">
-              <div onClick={() => router.push('/projects')} className="flex-1 min-w-[140px] flex flex-col justify-center p-5 bg-[#12141D] border border-white/5 rounded-2xl hover:bg-white/5 transition-colors cursor-pointer">
+              <div onClick={() => router.push('/projects')} className="flex-1 min-w-[140px] flex flex-col justify-center p-5 bg-zinc-900 border border-zinc-800 rounded-2xl hover:bg-white/5 transition-colors cursor-pointer">
                 <div className="flex items-center gap-2 mb-2">
-                  <div className="p-1.5 rounded-lg bg-white/5 text-slate-300">
+                  <div className="p-1.5 rounded-lg bg-white/5 text-zinc-300">
                     <FolderKanban className="w-4 h-4"/>
                   </div>
-                  <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Total Projects</span>
+                  <span className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest">Total Projects</span>
                 </div>
                 <span className="text-3xl font-bold text-white ml-10 tracking-tight">{projects.length}</span>
               </div>
               
-              <div onClick={() => router.push('/tasks')} className="flex-1 min-w-[140px] flex flex-col justify-center p-5 bg-[#12141D] border border-white/5 rounded-2xl hover:bg-white/5 transition-colors cursor-pointer">
+              <div onClick={() => router.push('/tasks')} className="flex-1 min-w-[140px] flex flex-col justify-center p-5 bg-zinc-900 border border-zinc-800 rounded-2xl hover:bg-white/5 transition-colors cursor-pointer">
                 <div className="flex items-center gap-2 mb-2">
                   <div className="p-1.5 rounded-lg bg-indigo-500/10 text-indigo-400">
                     <CheckCircle2 className="w-4 h-4"/>
                   </div>
-                  <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Active Tasks</span>
+                  <span className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest">Active Tasks</span>
                 </div>
                 <span className="text-3xl font-bold text-white ml-10 tracking-tight">{allTasks.filter(t => t.status !== 'done').length}</span>
               </div>
               
-              <div onClick={() => router.push('/analytics')} className="flex-1 min-w-[140px] flex flex-col justify-center p-5 bg-[#12141D] border border-white/5 rounded-2xl hover:bg-white/5 transition-colors cursor-pointer">
+              <div onClick={() => router.push('/analytics')} className="flex-1 min-w-[140px] flex flex-col justify-center p-5 bg-zinc-900 border border-zinc-800 rounded-2xl hover:bg-white/5 transition-colors cursor-pointer">
                 <div className="flex items-center gap-2 mb-2">
                   <div className="p-1.5 rounded-lg bg-blue-500/10 text-blue-400">
                     <Sparkles className="w-4 h-4"/>
                   </div>
-                  <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Team Velocity</span>
+                  <span className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest">Team Velocity</span>
                 </div>
                 <span className="text-3xl font-bold text-white ml-10 tracking-tight">
                   {allTasks.length > 0 ? Math.round((allTasks.filter(t => t.status === 'done').length / allTasks.length) * 100) : 0}%
@@ -211,16 +211,16 @@ export default function DashboardPage() {
           {/* Middle Row */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 animate-fade-in-up" style={{ animationDelay: '0.1s' }}>
             {/* Chart */}
-            <div className="lg:col-span-2 bg-[#12141D] border border-white/5 rounded-[24px] p-6 flex flex-col relative overflow-hidden">
+            <div className="lg:col-span-2 bg-zinc-900 border border-zinc-800 rounded-xl p-6 flex flex-col relative overflow-hidden">
               {/* Subtle top gradient */}
-              <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
+              
               
               <div className="flex justify-between items-start mb-6">
                 <div>
                   <h3 className="text-base font-bold text-white mb-1">Productivity Overview</h3>
-                  <p className="text-xs font-medium text-slate-500">Cumulative output across all engineering sprints</p>
+                  <p className="text-xs font-medium text-zinc-500">Cumulative output across all engineering sprints</p>
                 </div>
-                <div onClick={() => alert('Filter options coming soon!')} className="px-3 py-1.5 rounded-lg bg-[#1A1C23] border border-white/5 text-xs text-slate-300 font-bold cursor-pointer hover:bg-white/5 transition-colors flex items-center gap-2">
+                <div onClick={() => console.log('Filter options coming soon!')} className="px-3 py-1.5 rounded-lg bg-zinc-800 border border-zinc-800 text-xs text-zinc-300 font-bold cursor-pointer hover:bg-white/5 transition-colors flex items-center gap-2">
                   Last 30 Days <span className="text-[9px]">▼</span>
                 </div>
               </div>
@@ -241,8 +241,8 @@ export default function DashboardPage() {
             </div>
 
             {/* Today's Tasks */}
-            <div className="bg-[#12141D] border border-white/5 rounded-[24px] p-6 flex flex-col relative overflow-hidden">
-              <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
+            <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-6 flex flex-col relative overflow-hidden">
+              
               
               <div className="flex justify-between items-center mb-6">
                 <h3 className="text-sm font-bold text-white">Today's Tasks</h3>
@@ -255,7 +255,7 @@ export default function DashboardPage() {
                    const pillColors = ["bg-rose-500/10 text-rose-400", "bg-purple-500/10 text-purple-400", "bg-blue-500/10 text-blue-400", "bg-orange-500/10 text-orange-400"];
                    const pColor = pillColors[i % pillColors.length];
                    return (
-                    <div key={i} onClick={() => router.push(`/board/${task.project._id || task.project}`)} className="flex items-center justify-between p-3.5 rounded-xl bg-[#161925] border border-transparent hover:border-white/5 hover:bg-white/5 transition-colors cursor-pointer group">
+                    <div key={i} onClick={() => router.push(`/board/${task.project._id || task.project}`)} className="flex items-center justify-between p-3.5 rounded-xl bg-zinc-800/50 border border-zinc-800/0 hover:border-zinc-800 hover:bg-white/5 transition-colors cursor-pointer group">
                       <div className="flex items-center gap-3">
                         <div 
                           onClick={async (e) => {
@@ -267,9 +267,9 @@ export default function DashboardPage() {
                               console.error("Failed to complete task:", error);
                             }
                           }}
-                          className="w-4 h-4 rounded-[4px] border-2 border-slate-600 hover:bg-indigo-500/20 group-hover:border-indigo-400 transition-colors flex items-center justify-center"
+                          className="w-4 h-4 rounded-[4px] border-2 border-zinc-600 hover:bg-indigo-500/20 group-hover:border-indigo-400 transition-colors flex items-center justify-center"
                         ></div>
-                        <span className="text-[13px] text-slate-200 font-semibold truncate max-w-[150px]">{task.title}</span>
+                        <span className="text-[13px] text-zinc-200 font-semibold truncate max-w-[150px]">{task.title}</span>
                       </div>
                       <span className={`text-[9px] font-bold px-2 py-1 rounded ${pColor} uppercase tracking-wider`}>
                         {task.priority || "High"}
@@ -278,10 +278,10 @@ export default function DashboardPage() {
                   );
                 })}
                 {allTasks.filter(t => t.status !== 'done').length === 0 && (
-                  <div className="flex-1 flex items-center justify-center text-slate-500 text-xs font-medium">No tasks left! 🎉</div>
+                  <div className="flex-1 flex items-center justify-center text-zinc-500 text-xs font-medium">No tasks left! 🎉</div>
                 )}
               </div>
-              <button onClick={() => router.push('/tasks')} className="w-full py-3 mt-4 rounded-xl bg-[#1A1C23] border border-white/5 hover:bg-white/10 text-slate-300 text-xs font-bold transition-colors cursor-pointer">
+              <button onClick={() => router.push('/tasks')} className="w-full py-3 mt-4 rounded-xl bg-zinc-800 border border-zinc-800 hover:bg-white/10 text-zinc-300 text-xs font-bold transition-colors cursor-pointer">
                 Show More
               </button>
             </div>
@@ -304,11 +304,11 @@ export default function DashboardPage() {
                   const realPct = pTasks.length > 0 ? Math.round((dTasks / pTasks.length) * 100) : 0;
                   
                   return (
-                  <div key={i} onClick={() => router.push(`/board/${p._id}`)} className="bg-[#12141D] border border-white/5 rounded-[24px] p-6 flex flex-col cursor-pointer hover:border-white/10 hover:bg-[#161925] transition-all relative overflow-hidden group">
-                    <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/5 to-transparent group-hover:via-white/10 transition-colors"></div>
+                  <div key={i} onClick={() => router.push(`/board/${p._id}`)} className="bg-zinc-900 border border-zinc-800 rounded-xl p-6 flex flex-col cursor-pointer hover:border-zinc-700 hover:bg-zinc-800/50 transition-all relative overflow-hidden group">
+                    
                     
                     <div className="flex justify-between items-start mb-5">
-                      <div className="w-10 h-10 rounded-xl bg-[#1A1C23] border border-white/5 flex items-center justify-center text-slate-300 shadow-sm">
+                      <div className="w-10 h-10 rounded-xl bg-zinc-800 border border-zinc-800 flex items-center justify-center text-zinc-300 shadow-sm">
                         {p.image ? <img src={p.image} className="w-full h-full object-cover rounded-xl" /> : <FolderKanban className="w-5 h-5 text-purple-400"/>}
                       </div>
                       <span className="px-2 py-1 rounded bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-[9px] font-bold uppercase tracking-wider">
@@ -317,24 +317,24 @@ export default function DashboardPage() {
                     </div>
                     
                     <h4 className="text-[15px] font-bold text-white mb-2">{p.name}</h4>
-                    <p className="text-xs font-medium text-slate-500 mb-6 truncate">{p.description || "Infrastructure update for core processing."}</p>
+                    <p className="text-xs font-medium text-zinc-500 mb-6 truncate">{p.description || "Infrastructure update for core processing."}</p>
                     
                     <div className="flex flex-col gap-2 mt-auto">
-                      <div className="flex justify-between text-[10px] font-bold text-slate-400">
+                      <div className="flex justify-between text-[10px] font-bold text-zinc-400">
                         <span>Progress</span>
                         <span>{realPct}%</span>
                       </div>
-                      <div className="w-full h-[6px] rounded-full bg-[#1A1C23] overflow-hidden">
+                      <div className="w-full h-[6px] rounded-full bg-zinc-800 overflow-hidden">
                         <div className="h-full bg-gradient-to-r from-indigo-500 to-purple-500 rounded-full transition-all" style={{width: `${realPct}%`}}></div>
                       </div>
                       <div className="flex items-center gap-1 mt-4">
                         {p.members?.slice(0, 3).map((m: any, j: number) => (
-                          <div key={j} className="w-6 h-6 rounded-full bg-slate-800 border-2 border-[#12141D] group-hover:border-[#161925] -ml-2 first:ml-0 flex items-center justify-center text-[8px] font-bold text-white overflow-hidden transition-colors">
+                          <div key={j} className="w-6 h-6 rounded-full bg-zinc-800 border-2 border-[#12141D] group-hover:border-[#161925] -ml-2 first:ml-0 flex items-center justify-center text-[8px] font-bold text-white overflow-hidden transition-colors">
                             {m.user?.avatar ? <img src={m.user.avatar} className="w-full h-full object-cover" /> : getInitials(m.user?.name || "U")}
                           </div>
                         ))}
                         {(p.members?.length || 0) > 3 && (
-                          <div className="w-6 h-6 rounded-full bg-[#1A1C23] border-2 border-[#12141D] group-hover:border-[#161925] -ml-2 flex items-center justify-center text-[8px] font-bold text-white transition-colors">
+                          <div className="w-6 h-6 rounded-full bg-zinc-800 border-2 border-[#12141D] group-hover:border-[#161925] -ml-2 flex items-center justify-center text-[8px] font-bold text-white transition-colors">
                             +{(p.members?.length || 0) - 3}
                           </div>
                         )}
@@ -343,8 +343,8 @@ export default function DashboardPage() {
                   </div>
                 )})}
                 {projects.length === 0 && (
-                  <div className="col-span-2 p-10 flex flex-col items-center justify-center bg-[#12141D] border border-white/5 rounded-[24px]">
-                    <span className="text-sm font-medium text-slate-400 mb-4">No active projects yet</span>
+                  <div className="col-span-2 p-10 flex flex-col items-center justify-center bg-zinc-900 border border-zinc-800 rounded-xl">
+                    <span className="text-sm font-medium text-zinc-400 mb-4">No active projects yet</span>
                     <button onClick={() => setCreateModalOpen(true)} className="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition-colors cursor-pointer">
                       Create your first project
                     </button>
@@ -358,27 +358,27 @@ export default function DashboardPage() {
                <div className="flex justify-between items-center mb-4 px-2">
                 <h3 className="text-sm font-bold text-white">Team Activity</h3>
               </div>
-              <div className="bg-[#12141D] border border-white/5 rounded-[24px] p-6 flex-1 flex flex-col relative overflow-hidden">
-                <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
+              <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-6 flex-1 flex flex-col relative overflow-hidden">
+                
                 
                 <div className="flex-1 flex flex-col gap-6 relative mt-2">
                   <div className="absolute left-[11px] top-2 bottom-2 w-px bg-white/5"></div>
                   
                   {allTasks.slice(0, 4).map((act, i) => (
                     <div key={i} className="flex gap-4 relative z-10">
-                      <div className="w-6 h-6 rounded-full bg-slate-800 border-4 border-[#12141D] shrink-0 flex items-center justify-center text-[10px] font-bold text-white overflow-hidden shadow-sm">
+                      <div className="w-6 h-6 rounded-full bg-zinc-800 border-4 border-[#12141D] shrink-0 flex items-center justify-center text-[10px] font-bold text-white overflow-hidden shadow-sm">
                         {getInitials(act.assignee?.name || act.createdBy?.name || "U")}
                       </div>
                       <div className="flex flex-col pt-0.5">
                         <p className="text-[13px] text-white font-medium leading-snug">
-                          <span className="font-bold">{act.assignee?.name || act.createdBy?.name || "Alex"}</span> {act.status === "done" ? "completed" : "created"} <span className="font-semibold text-slate-300">"{act.title}"</span>
+                          <span className="font-bold">{act.assignee?.name || act.createdBy?.name || "Alex"}</span> {act.status === "done" ? "completed" : "created"} <span className="font-semibold text-zinc-300">"{act.title}"</span>
                         </p>
-                        <p className="text-[10px] font-medium text-slate-500 mt-1">{timeAgo(act.createdAt)}</p>
+                        <p className="text-[10px] font-medium text-zinc-500 mt-1">{timeAgo(act.createdAt)}</p>
                       </div>
                     </div>
                   ))}
                   {allTasks.length === 0 && (
-                    <div className="flex items-center justify-center h-full text-xs font-medium text-slate-500">
+                    <div className="flex items-center justify-center h-full text-xs font-medium text-zinc-500">
                       No recent activity
                     </div>
                   )}
@@ -394,10 +394,10 @@ export default function DashboardPage() {
               <div className="flex justify-between items-center mb-4 px-2">
                 <h3 className="text-sm font-bold text-white">Recent Files</h3>
               </div>
-              <div className="bg-[#12141D] border border-white/5 rounded-[24px] p-6 flex flex-col lg:flex-row gap-4 relative overflow-hidden">
-                <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
+              <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-6 flex flex-col lg:flex-row gap-4 relative overflow-hidden">
                 
-                <div onClick={() => alert('Opening Q3_Architecture_Specs.pdf...')} className="flex-1 flex items-center gap-4 p-4 rounded-xl bg-[#161925] border border-white/5 hover:bg-white/5 transition-colors cursor-pointer group">
+                
+                <div onClick={() => console.log('Opening Q3_Architecture_Specs.pdf...')} className="flex-1 flex items-center gap-4 p-4 rounded-xl bg-zinc-800/50 border border-zinc-800 hover:bg-white/5 transition-colors cursor-pointer group">
                   <div className="w-10 h-10 rounded-lg bg-blue-500/10 text-blue-400 flex items-center justify-center shrink-0">
                     <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
@@ -405,11 +405,11 @@ export default function DashboardPage() {
                   </div>
                   <div className="flex flex-col">
                     <span className="text-sm font-semibold text-white group-hover:text-blue-400 transition-colors">Q3_Architecture_Specs.pdf</span>
-                    <span className="text-xs text-slate-500">Uploaded 2 hours ago by Alex</span>
+                    <span className="text-xs text-zinc-500">Uploaded 2 hours ago by Alex</span>
                   </div>
                 </div>
 
-                <div onClick={() => alert('Opening API_Endpoints_v4.xlsx...')} className="flex-1 flex items-center gap-4 p-4 rounded-xl bg-[#161925] border border-white/5 hover:bg-white/5 transition-colors cursor-pointer group">
+                <div onClick={() => console.log('Opening API_Endpoints_v4.xlsx...')} className="flex-1 flex items-center gap-4 p-4 rounded-xl bg-zinc-800/50 border border-zinc-800 hover:bg-white/5 transition-colors cursor-pointer group">
                   <div className="w-10 h-10 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center shrink-0">
                     <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
@@ -417,7 +417,7 @@ export default function DashboardPage() {
                   </div>
                   <div className="flex flex-col">
                     <span className="text-sm font-semibold text-white group-hover:text-emerald-400 transition-colors">API_Endpoints_v4.xlsx</span>
-                    <span className="text-xs text-slate-500">Uploaded 5 hours ago by Sarah</span>
+                    <span className="text-xs text-zinc-500">Uploaded 5 hours ago by Sarah</span>
                   </div>
                 </div>
               </div>
@@ -428,8 +428,8 @@ export default function DashboardPage() {
               <div className="flex justify-between items-center mb-4 px-2">
                 <h3 className="text-sm font-bold text-white">Weekly Completion</h3>
               </div>
-              <div className="bg-[#12141D] border border-white/5 rounded-[24px] p-6 flex-1 flex flex-col justify-center items-center relative overflow-hidden">
-                <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
+              <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-6 flex-1 flex flex-col justify-center items-center relative overflow-hidden">
+                
                 
                 <div className="relative w-32 h-32 flex items-center justify-center">
                   <svg className="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
@@ -452,7 +452,7 @@ export default function DashboardPage() {
                   </svg>
                   <div className="absolute flex flex-col items-center justify-center">
                     <span className="text-2xl font-bold text-white">{allTasks.length > 0 ? Math.round((allTasks.filter(t => t.status === 'done').length / allTasks.length) * 100) : 0}%</span>
-                    <span className="text-[9px] text-slate-400 font-medium uppercase tracking-widest mt-1">Completed</span>
+                    <span className="text-[9px] text-zinc-400 font-medium uppercase tracking-widest mt-1">Completed</span>
                   </div>
                 </div>
               </div>
@@ -468,17 +468,17 @@ export default function DashboardPage() {
             initial={{ opacity: 0 }} 
             animate={{ opacity: 1 }} 
             exit={{ opacity: 0 }} 
-            className="fixed inset-0 z-[150] flex items-center justify-center p-4 bg-slate-900/40 dark:bg-black/60 backdrop-blur-sm"
+            className="fixed inset-0 z-[150] flex items-center justify-center p-4 bg-zinc-950/80 dark:bg-black/60 backdrop-blur-sm"
           >
             <motion.div 
               initial={{ scale: 0.95, y: 20 }} 
               animate={{ scale: 1, y: 0 }} 
               exit={{ scale: 0.95, y: 20 }} 
-              className="bg-white dark:bg-[#14112c] border border-slate-200 dark:border-white/10 rounded-md shadow-sm w-full max-w-md overflow-hidden relative"
+              className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 rounded-md shadow-sm w-full max-w-md overflow-hidden relative"
             >
               {/* Decorative AI Glow */}
-              <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500" />
-              <div className="absolute -top-24 -right-24 w-48 h-48 bg-purple-500/10 rounded-full blur-3xl pointer-events-none" />
+              
+              
               
               <div className="p-6 relative z-10">
                 <div className="flex justify-between items-start mb-6">
@@ -487,14 +487,14 @@ export default function DashboardPage() {
                       <Bot className="w-5 h-5" />
                     </div>
                     <div>
-                      <h2 className="text-lg font-bold text-slate-800 dark:text-slate-100">AI Smart-Scheduling</h2>
-                      <p className="text-xs text-slate-500 dark:text-slate-400">Generate a full project timeline</p>
+                      <h2 className="text-lg font-bold text-zinc-800 dark:text-slate-100">AI Smart-Scheduling</h2>
+                      <p className="text-xs text-zinc-500 dark:text-zinc-400">Generate a full project timeline</p>
                     </div>
                   </div>
                   {!isAiGenerating && (
                     <button 
                       onClick={() => setShowAiModal(false)} 
-                      className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-white/5 transition-colors cursor-pointer"
+                      className="text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-white/5 transition-colors cursor-pointer"
                     >
                       ✕
                     </button>
@@ -504,14 +504,14 @@ export default function DashboardPage() {
                 {!isAiGenerating ? (
                   <form onSubmit={handleAiGenerate} className="space-y-4">
                     <div>
-                      <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">
+                      <label className="block text-sm font-semibold text-zinc-700 dark:text-zinc-300 mb-2">
                         What do you want to build?
                       </label>
                       <textarea
                         value={aiPrompt}
                         onChange={(e) => setAiPrompt(e.target.value)}
                         placeholder="e.g. Mujhe ek e-commerce website banani hai..."
-                        className="w-full px-4 py-3 rounded-md bg-slate-50 dark:bg-black/20 border border-slate-200 dark:border-white/10 text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-500/50 resize-none h-28"
+                        className="w-full px-4 py-3 rounded-md bg-slate-50 dark:bg-black/20 border border-zinc-200 dark:border-zinc-700 text-sm text-zinc-800 dark:text-slate-100 placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-purple-500/50 resize-none h-28"
                         required
                         autoFocus
                       />
@@ -520,13 +520,13 @@ export default function DashboardPage() {
                       <button 
                         type="button" 
                         onClick={() => setShowAiModal(false)} 
-                        className="px-4 py-2 rounded-md text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 transition-colors cursor-pointer"
+                        className="px-4 py-2 rounded-md text-sm font-semibold text-zinc-600 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-white/5 transition-colors cursor-pointer"
                       >
                         Cancel
                       </button>
                       <button 
                         type="submit" 
-                        className="px-5 py-2 rounded-md bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white text-sm font-bold shadow-sm shadow-purple-600/20 flex items-center gap-2 transition-all hover:scale-105 active:scale-95 cursor-pointer"
+                        className="px-5 py-2 rounded-md bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white text-sm font-bold shadow-sm shadow-black/20 flex items-center gap-2 transition-all hover:scale-105 active:scale-95 cursor-pointer"
                       >
                         <Sparkles className="w-4 h-4" /> Generate Project
                       </button>
@@ -536,8 +536,8 @@ export default function DashboardPage() {
                   <div className="py-8 flex flex-col items-center justify-center text-center space-y-4">
                     <Loader2 className="w-10 h-10 text-purple-500 animate-spin" />
                     <div className="space-y-1">
-                      <h3 className="font-bold text-slate-800 dark:text-slate-200 text-sm">{aiProgressText}</h3>
-                      <p className="text-xs text-slate-500 dark:text-slate-400 animate-pulse">AI is mapping out milestones...</p>
+                      <h3 className="font-bold text-zinc-800 dark:text-zinc-200 text-sm">{aiProgressText}</h3>
+                      <p className="text-xs text-zinc-500 dark:text-zinc-400 animate-pulse">AI is mapping out milestones...</p>
                     </div>
                   </div>
                 )}
@@ -549,22 +549,22 @@ export default function DashboardPage() {
 
       {/* Accept Invite Modal */}
       {acceptingInvite && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/40 dark:bg-black/60 backdrop-blur-sm">
-          <div className="w-full max-w-md bg-white/95 dark:bg-[#14112c]/95 backdrop-blur-2xl border-2 border-transparent rounded-md p-6 shadow-sm text-slate-700 dark:text-slate-200 animate-in fade-in zoom-in-95 duration-200 animate-border-pulse">
-            <h3 className="text-lg font-bold mb-2 text-slate-800 dark:text-slate-100">Join Project</h3>
-            <p className="text-sm text-slate-500 dark:text-slate-400 mb-5">Please fill out this quick intro before joining <strong>{acceptingInvite.project?.name}</strong>.</p>
+        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-zinc-950/80 dark:bg-black/60 backdrop-blur-sm">
+          <div className="w-full max-w-md bg-white/95 dark:bg-zinc-900/95 backdrop-blur-sm border-2 border-zinc-800/0 rounded-md p-6 shadow-sm text-zinc-700 dark:text-zinc-200 animate-in fade-in zoom-in-95 duration-200 ">
+            <h3 className="text-lg font-bold mb-2 text-zinc-800 dark:text-slate-100">Join Project</h3>
+            <p className="text-sm text-zinc-500 dark:text-zinc-400 mb-5">Please fill out this quick intro before joining <strong>{acceptingInvite.project?.name}</strong>.</p>
             <form onSubmit={handleAcceptInvite} className="space-y-4">
               <div>
-                <label className="block text-sm font-medium text-slate-500 dark:text-slate-400 mb-1.5">What will be your role?</label>
-                <input type="text" value={onboardForm.role} onChange={(e) => setOnboardForm({...onboardForm, role: e.target.value})} placeholder="e.g., Developer, Designer, QA..." required className="w-full px-4 py-2.5 rounded-md bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-sm text-slate-700 dark:text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-500" />
+                <label className="block text-sm font-medium text-zinc-500 dark:text-zinc-400 mb-1.5">What will be your role?</label>
+                <input type="text" value={onboardForm.role} onChange={(e) => setOnboardForm({...onboardForm, role: e.target.value})} placeholder="e.g., Developer, Designer, QA..." required className="w-full px-4 py-2.5 rounded-md bg-slate-100 dark:bg-white/5 border border-zinc-200 dark:border-zinc-700 text-sm text-zinc-700 dark:text-zinc-200 placeholder-zinc-500 focus:outline-none focus:border-indigo-500" />
               </div>
               <div>
-                <label className="block text-sm font-medium text-slate-500 dark:text-slate-400 mb-1.5">Why are you joining?</label>
-                <textarea value={onboardForm.reason} onChange={(e) => setOnboardForm({...onboardForm, reason: e.target.value})} rows={2} placeholder="Just a brief reason..." required className="w-full px-4 py-2.5 rounded-md bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-sm text-slate-700 dark:text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-500 resize-none" />
+                <label className="block text-sm font-medium text-zinc-500 dark:text-zinc-400 mb-1.5">Why are you joining?</label>
+                <textarea value={onboardForm.reason} onChange={(e) => setOnboardForm({...onboardForm, reason: e.target.value})} rows={2} placeholder="Just a brief reason..." required className="w-full px-4 py-2.5 rounded-md bg-slate-100 dark:bg-white/5 border border-zinc-200 dark:border-zinc-700 text-sm text-zinc-700 dark:text-zinc-200 placeholder-zinc-500 focus:outline-none focus:border-indigo-500 resize-none" />
               </div>
               <div className="flex gap-3 pt-2">
-                <button type="button" onClick={() => setAcceptingInvite(null)} className="flex-1 py-2.5 rounded-md border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/5 text-sm font-medium text-slate-600 dark:text-slate-300 transition-all cursor-pointer">Cancel</button>
-                <button type="submit" className="flex-1 py-2.5 rounded-md bg-emerald-600 hover:bg-emerald-550 text-white text-sm font-semibold shadow-sm shadow-emerald-600/15 transition-all cursor-pointer">Submit & Join</button>
+                <button type="button" onClick={() => setAcceptingInvite(null)} className="flex-1 py-2.5 rounded-md border border-zinc-200 dark:border-zinc-700 hover:bg-slate-100 dark:hover:bg-white/5 text-sm font-medium text-zinc-600 dark:text-zinc-300 transition-all cursor-pointer">Cancel</button>
+                <button type="submit" className="flex-1 py-2.5 rounded-md bg-emerald-600 hover:bg-emerald-550 text-white text-sm font-semibold shadow-sm shadow-black/20 transition-all cursor-pointer">Submit & Join</button>
               </div>
             </form>
           </div>
@@ -592,7 +592,7 @@ function StatCard({
   return (
     <motion.div 
       whileHover={{ y: -5 }}
-      className="p-3 md:p-5 rounded-md md:rounded-md border-2 border-transparent bg-white/70 dark:bg-[#14112c]/45 backdrop-blur-md shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-[0_8px_30px_rgb(0,0,0,0.12)] transition-all group h-full relative animate-border-pulse"
+      className="p-3 md:p-5 rounded-md md:rounded-md border-2 border-zinc-800/0 bg-white/70 dark:bg-zinc-900/45 backdrop-blur-md shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-[0_8px_30px_rgb(0,0,0,0.12)] transition-all group h-full relative "
     >
       <div className="absolute inset-0 bg-gradient-to-br from-white/40 to-transparent dark:from-white/5 dark:to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
       <div className="relative z-10 flex flex-col md:flex-row items-center md:items-center gap-2 md:gap-4 text-center md:text-left">
@@ -605,8 +605,8 @@ function StatCard({
           <Icon className="w-4 h-4 md:w-5 md:h-5 text-white" />
         </div>
         <div>
-          <p className="text-[10px] md:text-xs text-slate-500 dark:text-slate-400 font-medium">{label}</p>
-          <p className={cn("font-bold text-slate-800 dark:text-slate-100", isText ? "text-xs md:text-base" : "text-lg md:text-2xl")}>
+          <p className="text-[10px] md:text-xs text-zinc-500 dark:text-zinc-400 font-medium">{label}</p>
+          <p className={cn("font-bold text-zinc-800 dark:text-slate-100", isText ? "text-xs md:text-base" : "text-lg md:text-2xl")}>
             {value}
           </p>
         </div>
@@ -633,7 +633,7 @@ function ProjectGrid({ projects }: { projects: Project[] }) {
           <AnimatePresence>
             {hoveredIndex === idx && (
               <motion.span
-                className="absolute inset-0 h-full w-full bg-slate-200/50 dark:bg-white/[0.04] block rounded-md"
+                className="absolute inset-0 h-full w-full bg-zinc-200/50 dark:bg-white/[0.04] block rounded-md"
                 layoutId="hoverBackground"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1, transition: { duration: 0.15 } }}
@@ -681,10 +681,10 @@ function ProjectCard({ project }: { project: Project }) {
   return (
     <div
       onClick={() => router.push(`/board/${project._id}`)}
-      className="group flex flex-col p-5 rounded-md bg-white dark:bg-[#14112c]/45 border border-slate-200 dark:border-white/10 hover:shadow-sm hover:shadow-indigo-500/10 transition-all duration-300 h-full relative cursor-pointer"
+      className="group flex flex-col p-5 rounded-md bg-white dark:bg-zinc-900/45 border border-zinc-200 dark:border-zinc-700 hover:shadow-sm hover:shadow-black/20 transition-all duration-300 h-full relative cursor-pointer"
     >
       {/* Decorative gradient orb on hover */}
-      <div className="absolute -top-24 -right-24 w-48 h-48 bg-indigo-500/10 dark:bg-indigo-500/5 rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+      
 
       <div className="flex items-start justify-between mb-3">
         <div className="flex items-center gap-3">
@@ -692,11 +692,11 @@ function ProjectCard({ project }: { project: Project }) {
             <img 
               src={project.image} 
               alt={project.name || "Project"} 
-              className="w-10 h-10 rounded-md object-cover shadow-sm shadow-indigo-500/10 group-hover:scale-110 transition-transform duration-300" 
+              className="w-10 h-10 rounded-md object-cover shadow-sm shadow-black/20 group-hover:scale-110 transition-transform duration-300" 
             />
           ) : (
             <div
-              className="w-10 h-10 rounded-md flex items-center justify-center text-white text-sm font-bold shadow-sm shadow-indigo-500/10 group-hover:scale-110 transition-transform duration-300"
+              className="w-10 h-10 rounded-md flex items-center justify-center text-white text-sm font-bold shadow-sm shadow-black/20 group-hover:scale-110 transition-transform duration-300"
               style={{
                 background: project.color || "#6366f1",
               }}
@@ -716,15 +716,15 @@ function ProjectCard({ project }: { project: Project }) {
               </button>
             </Tooltip>
           )}
-          <ArrowRight className="w-4 h-4 text-slate-500 dark:text-slate-400 group-hover:text-indigo-400 group-hover:translate-x-1 transition-all duration-300 z-10" />
+          <ArrowRight className="w-4 h-4 text-zinc-500 dark:text-zinc-400 group-hover:text-indigo-400 group-hover:translate-x-1 transition-all duration-300 z-10" />
         </div>
       </div>
 
-      <h3 className="font-semibold text-slate-800 dark:text-slate-200 group-hover:text-indigo-600 dark:group-hover:text-white transition-colors duration-200 truncate w-full">
+      <h3 className="font-semibold text-zinc-800 dark:text-zinc-200 group-hover:text-indigo-600 dark:group-hover:text-white transition-colors duration-200 truncate w-full">
         {project.name || "Untitled Project"}
       </h3>
       {project.description ? (
-        <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-2 mt-1 mb-4 leading-relaxed break-words w-full">
+        <p className="text-xs text-zinc-500 dark:text-zinc-400 line-clamp-2 mt-1 mb-4 leading-relaxed break-words w-full">
           {project.description}
         </p>
       ) : (
@@ -733,7 +733,7 @@ function ProjectCard({ project }: { project: Project }) {
 
       {/* Progress Bar */}
       <div className="mt-4 mb-4">
-        <div className="flex justify-between items-center text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-1.5">
+        <div className="flex justify-between items-center text-[10px] font-bold text-zinc-500 dark:text-zinc-400 mb-1.5">
           <span>COMPLETION</span>
           <span>{pct}% ({done}/{total})</span>
         </div>
@@ -745,7 +745,7 @@ function ProjectCard({ project }: { project: Project }) {
         </div>
       </div>
 
-      <div className="flex items-center justify-between mt-auto pt-3 border-t border-slate-200 dark:border-white/10">
+      <div className="flex items-center justify-between mt-auto pt-3 border-t border-zinc-200 dark:border-zinc-700">
         <div className="flex -space-x-2">
           {project.members?.slice(0, 4).map((m) => {
             if (!m) return null;
@@ -764,12 +764,12 @@ function ProjectCard({ project }: { project: Project }) {
             );
           })}
           {(project.members?.length || 0) > 4 && (
-            <div className="w-6.5 h-6.5 rounded-full ring-2 ring-[#110e28] bg-slate-800 flex items-center justify-center text-[9px] font-bold text-slate-350 hover:scale-110 transition-transform duration-200">
+            <div className="w-6.5 h-6.5 rounded-full ring-2 ring-[#110e28] bg-zinc-800 flex items-center justify-center text-[9px] font-bold text-slate-350 hover:scale-110 transition-transform duration-200">
               +{project.members.length - 4}
             </div>
           )}
         </div>
-        <span className="text-[10px] font-medium text-slate-500 dark:text-slate-400">
+        <span className="text-[10px] font-medium text-zinc-500 dark:text-zinc-400">
           {project.createdAt ? timeAgo(project.createdAt) : ""}
         </span>
       </div>

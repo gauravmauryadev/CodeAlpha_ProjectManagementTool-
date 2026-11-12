@@ -623,9 +623,9 @@ function updatePomodoroUI() {
     pomodoroTimeDisplay.textContent = formatted;
     if (inFocusMode) {
         focusTimeDisplay.textContent = formatted;
-        document.title = `(${formatted}) Focus Mode - OmniPlan`;
+        document.title = `(${formatted}) Focus Mode - Omnidesk`;
     } else {
-        document.title = isPomodoroRunning ? `(${formatted}) Pomodoro` : 'Dashboard - OmniPlan';
+        document.title = isPomodoroRunning ? `(${formatted}) Pomodoro` : 'Dashboard - Omnidesk';
     }
 
     // Update Circle Progress

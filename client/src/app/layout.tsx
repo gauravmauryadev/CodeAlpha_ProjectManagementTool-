@@ -9,13 +9,13 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "OmniPlan — The Ultimate Workspace for Modern Teams",
+  title: "Omnidesk — All Your Work. One Desk.",
   description: "Combine Kanban boards, Discord-style chat, and video calls in one powerful workspace. Built for teams who ship fast.",
-  keywords: ["project management", "kanban", "team chat", "video calls", "saas", "collaboration", "omniplan"],
+  keywords: ["project management", "kanban", "team chat", "video calls", "saas", "collaboration", "omnidesk"],
   authors: [{ name: "Gaurav Maurya" }],
   openGraph: {
-    title: "OmniPlan - Team Collaboration Platform",
-    description: "Manage projects, chat, and call — all from one dashboard.",
+    title: "Omnidesk - Team Collaboration Platform",
+    description: "Manage projects, chat, and call — all from one desk.",
     type: "website",
   },
 };
@@ -42,7 +42,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="min-h-full bg-slate-50 dark:bg-gray-950 text-slate-800 dark:text-white font-sans">
+      <body className="min-h-full bg-[#0a0e17] text-slate-100 font-sans selection:bg-teal-500/30 selection:text-teal-200">
         <GoogleProvider>
           {children}
         </GoogleProvider>

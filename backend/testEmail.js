@@ -10,7 +10,7 @@ async function testMail() {
     
     await sendEmail({
       email: process.env.SMTP_EMAIL, // Send to self
-      subject: 'Test Email from OmniPlan',
+      subject: 'Test Email from Omnidesk',
       html: '<h1>Success!</h1><p>Your SMTP configuration is working.</p>'
     });
     console.log("Email sent successfully!");

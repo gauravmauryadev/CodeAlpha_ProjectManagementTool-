@@ -219,12 +219,12 @@ router.post('/:id/members', async (req, res) => {
     try {
       await sendEmail({
         email: email,
-        subject: `You have been invited to join ${project.name} on OmniPlan`,
+        subject: `You have been invited to join ${project.name} on Omnidesk`,
         html: `
           <div style="font-family: sans-serif; max-width: 600px; margin: auto; padding: 20px; border: 1px solid #e2e8f0; border-radius: 10px;">
             <h2 style="color: #4f46e5;">Project Invitation</h2>
             <p>Hello!</p>
-            <p><strong>${req.user.name}</strong> has invited you to collaborate on the project <strong>${project.name}</strong> on OmniPlan.</p>
+            <p><strong>${req.user.name}</strong> has invited you to collaborate on the project <strong>${project.name}</strong> on Omnidesk.</p>
             <div style="text-align: center; margin: 30px 0;">
               <a href="${inviteLink}" style="background-color: #4f46e5; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; font-weight: bold;">
                 ${userToAdd ? 'View Invite in Dashboard' : 'Sign Up to Join'}
