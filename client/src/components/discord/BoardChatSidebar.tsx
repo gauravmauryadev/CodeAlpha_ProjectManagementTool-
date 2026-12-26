@@ -317,10 +317,10 @@ export default function BoardChatSidebar({ projectId, socket, onClose }: BoardCh
   };
 
   return (
-    <div className="fixed inset-0 z-[150] flex items-center justify-center bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-[150] flex items-center justify-center p-2 sm:p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
     <div 
       ref={sidebarRef}
-      className="w-[95vw] max-w-[480px] h-[85vh] max-h-[700px] bg-[#12141D] border border-white/10 flex flex-col shadow-2xl shadow-indigo-500/10 rounded-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200"
+      className="w-full max-w-[480px] h-[90dvh] sm:h-[85vh] max-h-[700px] bg-[#12141D] border border-white/10 flex flex-col shadow-2xl shadow-indigo-500/10 rounded-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200"
     >
 
       {/* Sidebar Header */}

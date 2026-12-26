@@ -53,10 +53,10 @@ export default function AppSidebar({ isOpen, onClose }: AppSidebarProps) {
 
   return (
     <>
-      {/* Dark overlay when sidebar is open on mobile */}
+      {/* Dark overlay when sidebar is open on mobile/tablet */}
       {isOpen && (
         <div
-          className="md:hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-[55] transition-opacity"
+          className="lg:hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-[55] transition-opacity"
           onClick={onClose}
         />
       )}
@@ -65,37 +65,39 @@ export default function AppSidebar({ isOpen, onClose }: AppSidebarProps) {
       <aside
         className={cn(
           // Base styles
-          "fixed left-0 top-0 h-screen bg-[#0d131f] border-r border-slate-800/90 flex flex-col py-5 shadow-sm z-[60] transition-all duration-300",
-          // Desktop - always visible expanded
-          "md:w-[260px] md:translate-x-0",
-          // Mobile - slide in/out
-          isOpen ? "w-[260px] translate-x-0" : "w-[260px] -translate-x-full md:translate-x-0"
+          "fixed left-0 top-0 h-[100dvh] bg-[#0d131f] border-r border-slate-800/90 flex flex-col py-4 sm:py-5 shadow-xl z-[60] transition-transform duration-300 w-[260px] max-w-[82vw]",
+          // Desktop & landscape tablet - always visible expanded
+          "lg:translate-x-0",
+          // Mobile & portrait tablet - slide in/out
+          isOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
         )}
       >
-        {/* Close button - mobile only */}
-        <button
-          onClick={onClose}
-          className="md:hidden w-10 h-10 rounded-md flex items-center justify-center text-white/70 hover:text-white hover:bg-white/10 transition-all mb-2 cursor-pointer"
-        >
-          <X className="w-5 h-5" />
-        </button>
+        {/* Logo + Mobile/Tablet Close Button */}
+        <div className="flex items-center justify-between px-5 sm:px-6 mb-6 mt-1 shrink-0">
+          <Link
+            href="/dashboard"
+            onClick={onClose}
+            className="flex items-center gap-3 transition-transform hover:scale-[1.02] min-w-0"
+            title="Omnidesk"
+          >
+            <img src="/logo.svg" alt="Omnidesk" className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl shrink-0 shadow-lg" />
+            <div className="flex flex-col min-w-0">
+              <span className="text-white font-bold text-lg sm:text-xl tracking-tight leading-none truncate">Omnidesk</span>
+              <span className="text-[9px] font-bold tracking-widest text-slate-500 uppercase mt-1">Enterprise Plan</span>
+            </div>
+          </Link>
 
-        {/* Logo */}
-        <Link
-          href="/dashboard"
-          onClick={onClose}
-          className="flex items-center gap-3 px-6 mb-8 mt-2 transition-transform hover:scale-[1.02]"
-          title="Omnidesk"
-        >
-          <img src="/logo.svg" alt="Omnidesk" className="w-10 h-10 rounded-xl shrink-0 shadow-lg" />
-          <div className="hidden md:flex flex-col">
-            <span className="text-white font-bold text-xl tracking-tight leading-none">Omnidesk</span>
-            <span className="text-[9px] font-bold tracking-widest text-slate-500 uppercase mt-1">Enterprise Plan</span>
-          </div>
-        </Link>
+          <button
+            onClick={onClose}
+            aria-label="Close navigation menu"
+            className="lg:hidden w-9 h-9 rounded-lg flex items-center justify-center text-slate-400 hover:text-white hover:bg-white/10 transition-all cursor-pointer shrink-0"
+          >
+            <X className="w-5 h-5" />
+          </button>
+        </div>
 
         {/* Nav Items */}
-        <nav className="flex-1 flex flex-col gap-2 w-full px-4">
+        <nav className="flex-1 flex flex-col gap-1.5 w-full px-3 sm:px-4 overflow-y-auto no-scrollbar">
           {navItems.map((item) => {
             const isActive = pathname === item.href;
             return (

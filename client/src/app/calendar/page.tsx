@@ -223,7 +223,7 @@ export default function CalendarPage() {
         </div>
 
         {/* Stats Row */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 mb-6 sm:mb-8">
           {[
             { label: "Tasks This Month", value: stats.total, color: "text-indigo-400" },
             { label: "Completed", value: stats.done, color: "text-emerald-400" },
@@ -232,41 +232,41 @@ export default function CalendarPage() {
           ].map((s) => (
             <div
               key={s.label}
-              className="p-5 bg-[#12141D] border border-white/5 rounded-2xl shadow-xl flex flex-col items-center justify-center relative overflow-hidden"
+              className="p-3.5 sm:p-5 bg-[#12141D] border border-white/5 rounded-2xl shadow-xl flex flex-col items-center justify-center relative overflow-hidden"
             >
               <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
-              <div className={cn("text-3xl font-black tracking-tight", s.color)}>{s.value}</div>
-              <div className="text-[11px] text-slate-400 mt-2 font-bold uppercase tracking-widest">{s.label}</div>
+              <div className={cn("text-2xl sm:text-3xl font-black tracking-tight", s.color)}>{s.value}</div>
+              <div className="text-[10px] sm:text-[11px] text-slate-400 mt-1.5 sm:mt-2 font-bold uppercase tracking-widest text-center">{s.label}</div>
             </div>
           ))}
         </div>
 
         <div className="flex flex-col lg:flex-row gap-6">
           {/* Calendar Grid */}
-          <div className="flex-1 bg-[#12141D] border border-white/5 rounded-2xl shadow-xl overflow-hidden relative">
+          <div className="flex-1 min-w-0 bg-[#12141D] border border-white/5 rounded-2xl shadow-xl overflow-hidden relative">
             <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent z-10"></div>
             {/* Month Navigation */}
-            <div className="flex items-center justify-between p-5 md:p-6 border-b border-white/5 bg-[#12141D] relative z-20">
-              <div className="flex items-center gap-4">
+            <div className="flex items-center justify-between gap-2 p-3.5 sm:p-5 md:p-6 border-b border-white/5 bg-[#12141D] relative z-20">
+              <div className="flex items-center gap-2 sm:gap-4 min-w-0">
                 <button
                   onClick={goToPrevMonth}
-                  className="w-9 h-9 rounded-xl bg-[#1A1C23] border border-white/5 hover:bg-white/10 flex items-center justify-center transition-all cursor-pointer active:scale-95"
+                  className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#1A1C23] border border-white/5 hover:bg-white/10 flex items-center justify-center transition-all cursor-pointer active:scale-95 shrink-0"
                 >
-                  <ChevronLeft className="w-5 h-5 text-slate-400" />
+                  <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5 text-slate-400" />
                 </button>
-                <h2 className="text-xl font-bold text-white min-w-[180px] text-center tracking-tight">
+                <h2 className="text-base sm:text-xl font-bold text-white min-w-0 sm:min-w-[180px] text-center tracking-tight truncate">
                   {MONTH_NAMES[month]} {year}
                 </h2>
                 <button
                   onClick={goToNextMonth}
-                  className="w-9 h-9 rounded-xl bg-[#1A1C23] border border-white/5 hover:bg-white/10 flex items-center justify-center transition-all cursor-pointer active:scale-95"
+                  className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#1A1C23] border border-white/5 hover:bg-white/10 flex items-center justify-center transition-all cursor-pointer active:scale-95 shrink-0"
                 >
-                  <ChevronRight className="w-5 h-5 text-slate-400" />
+                  <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5 text-slate-400" />
                 </button>
               </div>
               <button
                 onClick={goToToday}
-                className="px-5 py-2 text-xs font-bold rounded-xl bg-indigo-500/10 text-indigo-400 hover:bg-indigo-500/20 border border-indigo-500/20 transition-all cursor-pointer active:scale-95"
+                className="px-3 sm:px-5 py-1.5 sm:py-2 text-xs font-bold rounded-xl bg-indigo-500/10 text-indigo-400 hover:bg-indigo-500/20 border border-indigo-500/20 transition-all cursor-pointer active:scale-95 shrink-0"
               >
                 Today
               </button>
@@ -277,7 +277,7 @@ export default function CalendarPage() {
               {DAY_LABELS.map((d) => (
                 <div
                   key={d}
-                  className="py-3 text-center text-[10px] font-bold text-slate-500 uppercase tracking-[0.2em]"
+                  className="py-2 sm:py-3 text-center text-[9px] sm:text-[10px] font-bold text-slate-500 uppercase tracking-wider sm:tracking-[0.2em]"
                 >
                   {d}
                 </div>
@@ -286,7 +286,7 @@ export default function CalendarPage() {
 
             {/* Calendar Cells */}
             {loading ? (
-              <div className="flex items-center justify-center py-32">
+              <div className="flex items-center justify-center py-24 sm:py-32">
                 <Loader2 className="w-8 h-8 text-indigo-500 animate-spin" />
               </div>
             ) : (
@@ -304,7 +304,7 @@ export default function CalendarPage() {
                       key={idx}
                       onClick={() => setSelectedDate(date)}
                       className={cn(
-                        "relative min-h-[100px] md:min-h-[120px] p-2 border-b border-r border-white/5 text-left transition-all cursor-pointer group hover:bg-white/5",
+                        "relative min-h-[58px] sm:min-h-[96px] md:min-h-[120px] p-1 sm:p-2 border-b border-r border-white/5 text-left transition-all cursor-pointer group hover:bg-white/5 flex flex-col",
                         !isCurrentMonth && "opacity-20",
                         isSelected && "bg-indigo-500/10 ring-1 ring-inset ring-indigo-500/50"
                       )}
@@ -312,7 +312,7 @@ export default function CalendarPage() {
                       {/* Date Number */}
                       <div
                         className={cn(
-                          "w-7 h-7 flex items-center justify-center rounded-full text-sm font-bold mb-1.5",
+                          "w-6 h-6 sm:w-7 sm:h-7 flex items-center justify-center rounded-full text-xs sm:text-sm font-bold mb-1",
                           isTodayDate
                             ? "bg-indigo-600 text-white"
                             : "text-slate-400 group-hover:text-white"
@@ -321,30 +321,37 @@ export default function CalendarPage() {
                         {date.getDate()}
                       </div>
 
-                      {/* Task dots / badges */}
+                      {/* Task dots on small mobile / Task badges on sm+ */}
                       {dayTasks.length > 0 && (
-                        <div className="space-y-1">
-                          {dayTasks.slice(0, 2).map((task) => (
-                            <div
-                              key={task._id}
-                              className={cn(
-                                "text-[10px] leading-tight px-1.5 py-1 rounded-md truncate font-semibold border flex items-center",
-                                statusConfig[task.status]?.bg || statusConfig.todo.bg,
-                                hasOverdue && task.status !== "done"
-                                  ? "border-rose-500/30 bg-rose-500/10 text-rose-300"
-                                  : "text-slate-300"
-                              )}
-                            >
-                              <span className={cn("mr-1.5 shrink-0 inline-block w-1.5 h-1.5 rounded-full", priorityDot[task.priority] || priorityDot.low)} />
-                              <span className="truncate">{task.title}</span>
-                            </div>
-                          ))}
-                          {dayTasks.length > 2 && (
-                            <div className="text-[10px] text-indigo-400 font-bold px-1.5">
-                              +{dayTasks.length - 2} more
-                            </div>
-                          )}
-                        </div>
+                        <>
+                          <div className="flex sm:hidden flex-wrap gap-1 mt-auto px-0.5">
+                            {dayTasks.slice(0, 3).map((task) => (
+                              <span key={task._id} className={cn("w-1.5 h-1.5 rounded-full", priorityDot[task.priority] || priorityDot.low)} />
+                            ))}
+                          </div>
+                          <div className="hidden sm:block space-y-1 w-full">
+                            {dayTasks.slice(0, 2).map((task) => (
+                              <div
+                                key={task._id}
+                                className={cn(
+                                  "text-[10px] leading-tight px-1.5 py-1 rounded-md truncate font-semibold border flex items-center",
+                                  statusConfig[task.status]?.bg || statusConfig.todo.bg,
+                                  hasOverdue && task.status !== "done"
+                                    ? "border-rose-500/30 bg-rose-500/10 text-rose-300"
+                                    : "text-slate-300"
+                                )}
+                              >
+                                <span className={cn("mr-1.5 shrink-0 inline-block w-1.5 h-1.5 rounded-full", priorityDot[task.priority] || priorityDot.low)} />
+                                <span className="truncate">{task.title}</span>
+                              </div>
+                            ))}
+                            {dayTasks.length > 2 && (
+                              <div className="text-[10px] text-indigo-400 font-bold px-1.5">
+                                +{dayTasks.length - 2} more
+                              </div>
+                            )}
+                          </div>
+                        </>
                       )}
                     </button>
                   );

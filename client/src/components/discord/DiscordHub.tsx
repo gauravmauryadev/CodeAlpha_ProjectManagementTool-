@@ -4,7 +4,7 @@ import { useEffect, useState, useRef, useCallback, useMemo } from "react";
 import { 
   Hash, Volume2, Send, Users, Mic, MicOff, Headphones, PhoneOff, 
   Monitor, Video, VideoOff, Plus, Compass, Link2, Copy, Check, UserPlus, ChevronRight,
-  ChevronDown, Settings, FolderPlus, Calendar, Grid, Bell, Shield, Edit2
+  ChevronDown, Settings, FolderPlus, Calendar, Grid, Bell, Shield, Edit2, Menu, X
 } from "lucide-react";
 import { connectSocket } from "@/lib/socket";
 import { useAuthStore } from "@/store/useAuthStore";
@@ -57,6 +57,7 @@ export default function DiscordHub() {
   const [showEventModal, setShowEventModal] = useState(false);
   const [showAppDirectoryModal, setShowAppDirectoryModal] = useState(false);
   const [showDownloadModal, setShowDownloadModal] = useState(false);
+  const [showChannelsDrawer, setShowChannelsDrawer] = useState(false);
 
   // WebRTC
   const [activeVoiceChannel, setActiveVoiceChannel] = useState<{ id: string; name: string } | null>(null);
@@ -336,6 +337,7 @@ export default function DiscordHub() {
   }, [activeVoiceChannel, callParticipants, socket]);
 
   const switchChannel = (channelId: string, channelName: string) => {
+    setShowChannelsDrawer(false);
     if (activeChannel?.id === channelId) return;
     if (activeChannel) {
       socket?.emit("leaveChannel", activeChannel.id);
@@ -421,10 +423,24 @@ export default function DiscordHub() {
   }, [activeServer]);
 
   return (
-    <div className="flex flex-1 h-full w-full bg-slate-50/80 dark:bg-[#1e1f22] overflow-hidden shadow-sm border-t border-slate-200/50 dark:border-[#1e1f22]">
-      
+    <div className="relative flex flex-1 h-full w-full min-w-0 bg-slate-50/80 dark:bg-[#1e1f22] overflow-hidden shadow-sm border-t border-slate-200/50 dark:border-[#1e1f22]">
+      {/* Mobile backdrop for Server & Channel drawer */}
+      {showChannelsDrawer && (
+        <div
+          className="md:hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-30"
+          onClick={() => setShowChannelsDrawer(false)}
+        />
+      )}
+
+      {/* Left Navigation (Servers Rail + Channels Sidebar): Drawer on < md, Inline on md+ */}
+      <div
+        className={cn(
+          "fixed md:static inset-y-0 left-0 z-40 flex h-full transition-transform duration-200 ease-out md:translate-x-0",
+          showChannelsDrawer ? "translate-x-0" : "-translate-x-full md:translate-x-0"
+        )}
+      >
       {/* 1. Extreme Left Sidebar (Servers List) */}
-      <div className="w-[72px] bg-slate-50/80 dark:bg-[#1e1f22] border-r border-slate-200/50 dark:border-[#1e1f22] flex flex-col items-center py-3 flex-shrink-0 gap-2 overflow-y-auto hide-scrollbar">
+      <div className="w-[64px] sm:w-[72px] bg-slate-50/80 dark:bg-[#1e1f22] border-r border-slate-200/50 dark:border-[#1e1f22] flex flex-col items-center py-3 flex-shrink-0 gap-2 overflow-y-auto hide-scrollbar">
         <Tooltip content="Direct Messages" position="right">
           <div className="w-12 h-12 rounded-full bg-white dark:bg-[#313338] flex items-center justify-center text-indigo-400 hover:bg-indigo-500 hover:text-white transition-all cursor-pointer hover:rounded-md relative">
             <Compass className="w-6 h-6" />
@@ -470,7 +486,7 @@ export default function DiscordHub() {
       </div>
 
       {/* 2. Server Channels Sidebar */}
-      <div className="w-[240px] bg-white/60 dark:bg-[#2b2d31] flex flex-col flex-shrink-0">
+      <div className="w-[220px] sm:w-[240px] bg-white/95 dark:bg-[#2b2d31] flex flex-col flex-shrink-0 border-r border-slate-200/50 dark:border-[#1e1f22] md:border-r-0">
         {activeServer ? (
           <>
             <div className="relative">
@@ -595,24 +611,32 @@ export default function DiscordHub() {
           </div>
         </div>
       </div>
+      </div>
 
       {/* 3. Main Chat/Voice Area */}
-      <div className="flex-1 flex flex-col bg-white dark:bg-[#313338]">
+      <div className="flex-1 min-w-0 flex flex-col bg-white dark:bg-[#313338]">
         {activeServer && activeChannel ? (
           <>
-            <div className="px-4 py-3 border-b border-slate-200/50 dark:border-[#1e1f22] flex items-center gap-2.5 shadow-sm z-10">
-              <Hash className="w-5 h-5 text-slate-400 dark:text-[#949ba4]" />
-              <span className="font-semibold text-slate-800 dark:text-[#f2f3f5] text-sm">{safeName(activeChannel.name)}</span>
+            <div className="px-3 sm:px-4 py-3 border-b border-slate-200/50 dark:border-[#1e1f22] flex items-center gap-2 sm:gap-2.5 shadow-sm z-10">
+              <button
+                onClick={() => setShowChannelsDrawer(true)}
+                aria-label="Open servers and channels"
+                className="md:hidden p-1.5 rounded-md text-slate-500 dark:text-[#b5bac1] hover:bg-slate-100 dark:hover:bg-[#3f4147] cursor-pointer shrink-0"
+              >
+                <Menu className="w-5 h-5" />
+              </button>
+              <Hash className="w-5 h-5 text-slate-400 dark:text-[#949ba4] shrink-0" />
+              <span className="font-semibold text-slate-800 dark:text-[#f2f3f5] text-sm truncate">{safeName(activeChannel.name)}</span>
               <div className="flex-1" />
-              <button onClick={() => setShowMembers(!showMembers)} className={cn("p-1.5 rounded cursor-pointer", showMembers ? "text-slate-800 dark:text-[#f2f3f5] bg-[#3f4147]" : "text-slate-500 dark:text-[#b5bac1] hover:text-slate-800")}>
+              <button onClick={() => setShowMembers(!showMembers)} className={cn("p-1.5 rounded cursor-pointer shrink-0", showMembers ? "text-slate-800 dark:text-[#f2f3f5] bg-[#3f4147]" : "text-slate-500 dark:text-[#b5bac1] hover:text-slate-800")}>
                 <Users className="w-5 h-5" />
               </button>
             </div>
 
-            <div ref={messagesRef} className="flex-1 overflow-y-auto px-4 py-4 space-y-1">
+            <div ref={messagesRef} className="flex-1 overflow-y-auto px-3 sm:px-4 py-4 space-y-1">
               {messages.length === 0 && (
-                <div className="text-center py-8 mt-4 max-w-[420px] mx-auto">
-                  <h3 className="text-slate-800 dark:text-[#f2f3f5] font-extrabold text-[32px] mb-2 leading-tight">Welcome to<br/>{activeServer.name}</h3>
+                <div className="text-center py-6 sm:py-8 mt-2 sm:mt-4 max-w-[420px] mx-auto px-2">
+                  <h3 className="text-slate-800 dark:text-[#f2f3f5] font-extrabold text-2xl sm:text-[32px] mb-2 leading-tight">Welcome to<br/>{activeServer.name}</h3>
                   <p className="text-slate-500 dark:text-[#b5bac1] text-[15px] leading-relaxed mb-6">This is your brand new, shiny server. Here are some steps to help you get started. For more, check out our <span className="text-indigo-500 hover:underline cursor-pointer">Getting Started guide.</span></p>
                   
                   <div className="space-y-2 text-left">
@@ -682,32 +706,49 @@ export default function DiscordHub() {
             </div>
           </>
         ) : (
-          <div className="flex-1 flex flex-col items-center justify-center text-slate-400 dark:text-[#949ba4]">
+          <div className="flex-1 flex flex-col items-center justify-center text-slate-400 dark:text-[#949ba4] p-6 text-center">
             <Compass className="w-16 h-16 opacity-20 mb-4" />
-            <p>Select a text channel to start chatting</p>
+            <p className="mb-4">Select a text channel to start chatting</p>
+            <button
+              onClick={() => setShowChannelsDrawer(true)}
+              className="md:hidden px-4 py-2 rounded-lg bg-indigo-600 text-white text-xs font-bold flex items-center gap-2 cursor-pointer"
+            >
+              <Menu className="w-4 h-4" /> Browse Servers & Channels
+            </button>
           </div>
         )}
       </div>
 
       {/* 4. Members Sidebar */}
       {showMembers && activeServer && (
-        <div className="w-[240px] bg-white/60 dark:bg-[#2b2d31] border-l border-slate-200/50 dark:border-[#1e1f22] p-3 overflow-y-auto flex-shrink-0">
-          <p className="text-[10px] font-bold text-slate-400 dark:text-[#949ba4] uppercase tracking-wider mb-3">Members — {activeServer.members.length}</p>
-          <div className="space-y-0.5">
-            {activeServer.members.map((m: any) => {
-              const isOnline = onlineUsers.includes(m._id) || m._id === user?.id;
-              return (
-                <div key={m._id} className="flex items-center gap-2.5 px-2 py-1.5 rounded hover:bg-slate-100 dark:hover:bg-[#35373c] transition-colors cursor-pointer">
-                  <div className="w-8 h-8 rounded-full flex items-center justify-center text-[10px] font-bold text-white relative" style={{ background: getHexColor(m.name) }}>
-                    {getInitials(m.name)}
-                    <div className={cn("absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full border-2 border-[#2b2d31]", isOnline ? "bg-[#23a55a]" : "bg-[#80848e]")} />
+        <>
+          <div
+            className="md:hidden fixed inset-0 bg-black/50 z-30"
+            onClick={() => setShowMembers(false)}
+          />
+          <div className="fixed md:static inset-y-0 right-0 z-40 w-[240px] bg-white/95 dark:bg-[#2b2d31] border-l border-slate-200/50 dark:border-[#1e1f22] p-3 overflow-y-auto flex-shrink-0">
+            <div className="flex items-center justify-between mb-3">
+              <p className="text-[10px] font-bold text-slate-400 dark:text-[#949ba4] uppercase tracking-wider">Members — {activeServer.members.length}</p>
+              <button onClick={() => setShowMembers(false)} className="md:hidden p-1 text-slate-400 hover:text-white cursor-pointer">
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="space-y-0.5">
+              {activeServer.members.map((m: any) => {
+                const isOnline = onlineUsers.includes(m._id) || m._id === user?.id;
+                return (
+                  <div key={m._id} className="flex items-center gap-2.5 px-2 py-1.5 rounded hover:bg-slate-100 dark:hover:bg-[#35373c] transition-colors cursor-pointer">
+                    <div className="w-8 h-8 rounded-full flex items-center justify-center text-[10px] font-bold text-white relative" style={{ background: getHexColor(m.name) }}>
+                      {getInitials(m.name)}
+                      <div className={cn("absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full border-2 border-[#2b2d31]", isOnline ? "bg-[#23a55a]" : "bg-[#80848e]")} />
+                    </div>
+                    <span className={cn("text-sm font-medium truncate", isOnline ? "text-slate-800 dark:text-[#f2f3f5]" : "text-slate-400 dark:text-[#949ba4]")}>{m.name}</span>
                   </div>
-                  <span className={cn("text-sm font-medium", isOnline ? "text-slate-800 dark:text-[#f2f3f5]" : "text-slate-400 dark:text-[#949ba4]")}>{m.name}</span>
-                </div>
-              );
-            })}
+                );
+              })}
+            </div>
           </div>
-        </div>
+        </>
       )}
 
       {/* Modals */}

@@ -23,22 +23,22 @@ const workloadData = [
 export default function AnalyticsPage() {
   return (
     <AppShell>
-      <div className="max-w-[1400px] mx-auto px-6 md:px-10 py-8 h-full flex flex-col">
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 md:px-10 py-5 md:py-8 h-full flex flex-col">
         {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8 shrink-0">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-6 mb-6 sm:mb-8 shrink-0">
           <div>
-            <h1 className="text-[32px] md:text-[40px] font-extrabold tracking-tight text-white mb-2">
+            <h1 className="text-2xl sm:text-[32px] md:text-[40px] font-extrabold tracking-tight text-white mb-1 sm:mb-2">
               System Performance
             </h1>
-            <p className="text-[14px] md:text-[15px] font-medium text-zinc-400">
+            <p className="text-[13px] sm:text-[14px] md:text-[15px] font-medium text-zinc-400">
               Real-time velocity and efficiency metrics across all engineering squads.
             </p>
           </div>
-          <div className="flex items-center gap-4">
-            <button onClick={() => console.log('Filter by last 30 days applied!')} className="h-11 px-4 rounded-xl bg-zinc-900 border border-zinc-800 hover:bg-zinc-800 text-zinc-300 text-[13px] font-bold flex items-center gap-2 transition-all">
+          <div className="flex flex-wrap items-center gap-3 sm:gap-4">
+            <button onClick={() => console.log('Filter by last 30 days applied!')} className="h-10 sm:h-11 px-3.5 sm:px-4 rounded-xl bg-zinc-900 border border-zinc-800 hover:bg-zinc-800 text-zinc-300 text-xs sm:text-[13px] font-bold flex items-center gap-2 transition-all cursor-pointer">
               <Calendar className="w-4 h-4 text-zinc-400" /> Last 30 Days
             </button>
-            <button onClick={() => console.log('Exporting report...')} className="h-11 px-5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-[13px] font-bold flex items-center gap-2 transition-all">
+            <button onClick={() => console.log('Exporting report...')} className="h-10 sm:h-11 px-4 sm:px-5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-[13px] font-bold flex items-center gap-2 transition-all cursor-pointer">
               <DownloadCloud className="w-4 h-4" /> Export Report
             </button>
           </div>

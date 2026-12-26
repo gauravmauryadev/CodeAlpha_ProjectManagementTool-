@@ -111,12 +111,12 @@ export default function WikiTab({ projectId, socket }: WikiTabProps) {
   return (
     <div className="flex-1 flex flex-col h-full bg-[#13112b]/40 backdrop-blur-xl border border-white/5 rounded-md overflow-hidden shadow-sm">
       {/* Editor Controls */}
-      <div className="px-6 py-4 border-b border-white/5 flex items-center justify-between bg-[#13112b]/60">
-        <div className="flex items-center gap-2.5">
-          <FileText className="w-5 h-5 text-indigo-400" />
-          <h2 className="text-base font-bold text-slate-100">Collaborative Wiki Docs</h2>
+      <div className="px-4 sm:px-6 py-3 sm:py-4 border-b border-white/5 flex flex-wrap items-center justify-between gap-3 bg-[#13112b]/60">
+        <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
+          <FileText className="w-5 h-5 text-indigo-400 shrink-0" />
+          <h2 className="text-sm sm:text-base font-bold text-slate-100 truncate">Collaborative Wiki Docs</h2>
           <span className={cn(
-            "text-[10px] font-semibold px-2 py-0.5 rounded-full border transition-all duration-300",
+            "text-[10px] font-semibold px-2 py-0.5 rounded-full border transition-all duration-300 shrink-0",
             saveStatus === "saved" && "bg-emerald-500/10 text-emerald-400 border-emerald-500/20",
             saveStatus === "saving" && "bg-amber-500/10 text-amber-400 border-amber-500/20 animate-pulse",
             saveStatus === "error" && "bg-rose-500/10 text-rose-400 border-rose-500/20"
@@ -128,11 +128,11 @@ export default function WikiTab({ projectId, socket }: WikiTabProps) {
         </div>
 
         {/* Mode Toggles */}
-        <div className="flex bg-black/20 p-0.5 rounded-md border border-white/5">
+        <div className="flex bg-black/20 p-0.5 rounded-md border border-white/5 shrink-0">
           <button
             onClick={() => setMode("preview")}
             className={cn(
-              "px-4 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer",
+              "px-3 sm:px-4 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer",
               mode === "preview" ? "bg-indigo-600 text-white shadow-sm shadow-indigo-600/30" : "text-slate-400 hover:text-slate-200"
             )}
           >
@@ -141,7 +141,7 @@ export default function WikiTab({ projectId, socket }: WikiTabProps) {
           <button
             onClick={() => setMode("edit")}
             className={cn(
-              "px-4 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer",
+              "px-3 sm:px-4 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer",
               mode === "edit" ? "bg-indigo-600 text-white shadow-sm shadow-indigo-600/30" : "text-slate-400 hover:text-slate-200"
             )}
           >
@@ -151,7 +151,7 @@ export default function WikiTab({ projectId, socket }: WikiTabProps) {
       </div>
 
       {/* Editor Body */}
-      <div className="flex-1 overflow-y-auto p-8 h-[calc(100vh-220px)]">
+      <div className="flex-1 overflow-y-auto p-4 sm:p-6 md:p-8 min-h-[280px]">
         {mode === "edit" ? (
           <div className="h-full flex flex-col gap-2">
             <textarea

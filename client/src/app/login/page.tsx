@@ -117,10 +117,10 @@ export default function LoginPage() {
         </div>
 
         {/* Right Side: Login Form */}
-        <div className="w-full max-w-[420px] flex-shrink-0 px-4 sm:px-0">
-          <div className="bg-[#111827] rounded-[24px] p-8 sm:p-9 border border-slate-800 shadow-2xl relative">
-            <h2 className="text-2xl font-bold text-white mb-1.5 tracking-tight">Welcome back</h2>
-            <p className="text-slate-400 text-xs mb-7 font-normal">Enter your credentials to enter your desk.</p>
+        <div className="w-full max-w-[420px] flex-shrink-0 px-3 sm:px-0">
+          <div className="bg-[#111827] rounded-[20px] sm:rounded-[24px] p-5 sm:p-8 border border-slate-800 shadow-2xl relative">
+            <h2 className="text-xl sm:text-2xl font-bold text-white mb-1.5 tracking-tight">Welcome back</h2>
+            <p className="text-slate-400 text-xs mb-6 sm:mb-7 font-normal">Enter your credentials to enter your desk.</p>
 
             {error && (
               <div className="mb-5 p-3 rounded-xl border border-red-500/20 bg-red-500/10 text-red-400 text-xs font-medium">
@@ -137,7 +137,7 @@ export default function LoginPage() {
                 shape="rectangular"
                 text="continue_with"
                 size="large"
-                width="350"
+                width="290"
               />
             </div>
 

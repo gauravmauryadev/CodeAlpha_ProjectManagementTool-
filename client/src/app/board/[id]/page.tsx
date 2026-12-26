@@ -498,11 +498,11 @@ export default function BoardPage() {
                 <ArrowLeft className="w-4 h-4 text-slate-300" />
               </button>
             </Tooltip>
-            <div>
-              <h1 className="text-[26px] font-extrabold text-white tracking-tight">
+            <div className="min-w-0">
+              <h1 className="text-xl sm:text-[26px] font-extrabold text-white tracking-tight truncate">
                 {project?.name || "Product Roadmap"}
               </h1>
-              <p className="text-[13px] text-slate-400 font-medium mt-1">{project?.description || "Manage and track your engineering velocity."}</p>
+              <p className="text-xs sm:text-[13px] text-slate-400 font-medium mt-1 truncate">{project?.description || "Manage and track your engineering velocity."}</p>
             </div>
           </div>
           <div className="flex items-center justify-start md:justify-end gap-3 md:gap-4 w-full md:w-auto mt-3 md:mt-0 overflow-x-auto no-scrollbar pb-1 md:pb-0">
@@ -717,7 +717,7 @@ export default function BoardPage() {
               </div>
             </DndContext>
             ) : activeTab === "wiki" ? (
-              <div className="flex-1 p-6 overflow-hidden">
+              <div className="flex-1 p-3 sm:p-6 overflow-hidden">
                 <WikiTab projectId={projectId} socket={socket} />
               </div>
             ) : activeTab === "activity" ? (
@@ -1029,8 +1029,8 @@ export default function BoardPage() {
 
       {/* Members Modal */}
       {showMembers && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="w-full max-w-md bg-[#13102d]/95 backdrop-blur-2xl border-2 border-transparent rounded-md p-6 shadow-sm text-slate-200 animate-in fade-in zoom-in-95 duration-200 animate-border-pulse">
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
+          <div className="w-full max-w-md bg-[#13102d]/95 backdrop-blur-2xl border-2 border-transparent rounded-md p-5 sm:p-6 shadow-sm text-slate-200 animate-in fade-in zoom-in-95 duration-200 animate-border-pulse">
             <div className="flex items-center justify-between mb-5">
               <h3 className="text-lg font-bold text-slate-100">Team Members</h3>
               <Tooltip content="Close panel" position="left">
@@ -1079,8 +1079,8 @@ export default function BoardPage() {
 
       {/* Project Settings Modal */}
       {showSettings && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-[#13102d]/95 backdrop-blur-2xl border-2 border-transparent rounded-md p-4 md:p-8 shadow-sm text-slate-200 animate-in fade-in zoom-in-95 duration-200 animate-border-pulse custom-scrollbar">
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
+          <div className="w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-[#13102d]/95 backdrop-blur-2xl border-2 border-transparent rounded-md p-4 sm:p-6 md:p-8 shadow-sm text-slate-200 animate-in fade-in zoom-in-95 duration-200 animate-border-pulse custom-scrollbar">
             <div className="flex items-center justify-between mb-8">
               <div>
                 <h3 className="text-xl font-bold text-slate-100">Project Settings</h3>
@@ -1215,8 +1215,8 @@ export default function BoardPage() {
 
       {/* Quick Task Modal */}
       {showAddTask && (
-        <div className="fixed inset-0 z-[110] flex items-center justify-center bg-slate-900/40 dark:bg-black/60 backdrop-blur-sm">
-          <div className="w-full max-w-md bg-white/95 dark:bg-[#14112c]/95 backdrop-blur-2xl border border-slate-200 dark:border-white/10 rounded-md p-6 shadow-sm animate-in fade-in zoom-in-95 duration-200">
+        <div className="fixed inset-0 z-[110] flex items-center justify-center p-4 bg-slate-900/40 dark:bg-black/60 backdrop-blur-sm">
+          <div className="w-full max-w-md bg-white/95 dark:bg-[#14112c]/95 backdrop-blur-2xl border border-slate-200 dark:border-white/10 rounded-md p-5 sm:p-6 shadow-sm animate-in fade-in zoom-in-95 duration-200 max-h-[90dvh] overflow-y-auto">
             <h3 className="text-lg font-bold mb-5 text-slate-800 dark:text-slate-100 flex items-center justify-between">
               Create New Task
               <button onClick={() => setShowAddTask(null)} className="w-8 h-8 rounded-lg hover:bg-slate-100 dark:hover:bg-white/5 active:scale-90 flex items-center justify-center text-slate-500 transition-all">
@@ -1238,7 +1238,7 @@ export default function BoardPage() {
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-sm font-medium text-slate-500 dark:text-slate-400 mb-1.5">Priority</label>
                   <select 
@@ -1266,7 +1266,7 @@ export default function BoardPage() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-sm font-medium text-slate-500 dark:text-slate-400 mb-1.5">Assign To</label>
                   <select 

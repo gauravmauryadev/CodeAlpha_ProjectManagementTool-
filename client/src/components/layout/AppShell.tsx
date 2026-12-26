@@ -17,6 +17,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   const [mounted, setMounted] = useState(false);
   const [isDark, setIsDark] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
 
   useEffect(() => {
     // eslint-disable-next-line
@@ -71,66 +72,115 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
       <div className="relative z-10 flex flex-row w-full h-[100dvh]">
         <AppSidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
         
-        <main className="flex-1 md:ml-[260px] flex flex-col h-[100dvh] relative animate-fade-in-up">
-          {/* Mobile Top Bar */}
-          <div className="flex md:hidden items-center justify-between px-3 sm:px-4 py-3 sticky top-0 z-[50] bg-[#0d131f]/95 backdrop-blur-xl border-b border-slate-800/90">
-            {/* Left: Hamburger + Back + Logo */}
-            <div className="flex items-center gap-2 sm:gap-3">
-              <button
-                onClick={() => setSidebarOpen(true)}
-                className="w-8 h-8 sm:w-9 sm:h-9 rounded-md flex items-center justify-center bg-white/50 dark:bg-white/5 border border-slate-200/50 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/10 transition-all cursor-pointer flex-shrink-0"
-              >
-                <Menu className="w-4 h-4 sm:w-5 sm:h-5 text-slate-700 dark:text-slate-200" />
-              </button>
-              
-              {pathname !== "/dashboard" && pathname !== "/" && (
+        <main className="flex-1 min-w-0 lg:ml-[260px] flex flex-col h-[100dvh] relative overflow-x-hidden animate-fade-in-up">
+          {/* Mobile & Tablet Top Bar */}
+          <div className="flex lg:hidden flex-col sticky top-0 z-[50] bg-[#0d131f]/95 backdrop-blur-xl border-b border-slate-800/90">
+            <div className="flex items-center justify-between px-3 sm:px-5 py-2.5 sm:py-3 gap-2">
+              {/* Left: Hamburger + Back + Logo */}
+              <div className="flex items-center gap-2 sm:gap-3 min-w-0">
                 <button
-                  onClick={() => router.back()}
-                  className="w-8 h-8 sm:w-9 sm:h-9 rounded-md flex items-center justify-center bg-white/50 dark:bg-white/5 border border-slate-200/50 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/10 transition-all cursor-pointer flex-shrink-0 text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-white"
+                  onClick={() => setSidebarOpen(true)}
+                  aria-label="Open navigation menu"
+                  className="w-9 h-9 rounded-lg flex items-center justify-center bg-white/5 border border-white/10 hover:bg-white/10 transition-all cursor-pointer shrink-0"
                 >
-                  <ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5" />
+                  <Menu className="w-5 h-5 text-slate-200" />
                 </button>
-              )}
-
-              <Link href="/dashboard" className="flex items-center gap-1.5 sm:gap-2 min-w-0">
-                <div className="w-6 h-6 sm:w-7 sm:h-7 rounded bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center flex-shrink-0 shadow-sm">
-                  <span className="text-white font-extrabold text-[10px] sm:text-xs tracking-tighter">OD</span>
-                </div>
-                <span className="text-base sm:text-lg font-extrabold text-slate-800 dark:text-slate-100 tracking-tight hidden xs:block truncate">
-                  Omni<span className="text-zinc-400">desk</span>
-                </span>
-              </Link>
-            </div>
-            {/* Right: Theme + Logout + Avatar */}
-            <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0">
-              <button
-                onClick={toggleTheme}
-                className="w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center bg-white/50 dark:bg-white/5 border border-slate-200/50 dark:border-white/10 hover:scale-105 transition-all text-slate-600 dark:text-slate-300 cursor-pointer"
-              >
-                {isDark ? <Sun className="w-3.5 h-3.5 sm:w-4 sm:h-4" /> : <Moon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />}
-              </button>
-              {user && (
-                <>
+                
+                {pathname !== "/dashboard" && pathname !== "/" && (
                   <button
-                    onClick={() => useAuthStore.getState().logout()}
-                    className="w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center bg-rose-500/10 text-rose-500 border border-rose-500/20 hover:bg-rose-500/20 transition-all cursor-pointer"
+                    onClick={() => router.back()}
+                    aria-label="Go back"
+                    className="w-9 h-9 rounded-lg flex items-center justify-center bg-white/5 border border-white/10 hover:bg-white/10 transition-all cursor-pointer shrink-0 text-slate-300 hover:text-white"
                   >
-                    <LogOut className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                    <ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5" />
                   </button>
-                  <Link href="/profile" className={cn("w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-[10px] sm:text-xs font-bold text-white ring-2 ring-white/10 shadow-sm overflow-hidden", !user.avatar && getAvatarColor(user.name || "U"))}>
-                    {user.avatar ? (
-                      <img src={user.avatar} alt={user.name} className="w-full h-full object-cover" />
-                    ) : (
-                      getInitials(user.name || "U")
-                    )}
-                  </Link>
-                </>
-              )}
+                )}
+
+                <Link href="/dashboard" className="flex items-center gap-2 min-w-0">
+                  <img src="/logo.svg" alt="Omnidesk" className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg shrink-0" />
+                  <span className="text-base sm:text-lg font-extrabold text-slate-100 tracking-tight truncate">
+                    Omnidesk
+                  </span>
+                </Link>
+              </div>
+
+              {/* Tablet inline search */}
+              <div className="hidden sm:block flex-1 max-w-xs mx-3">
+                <div className="relative">
+                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-500 pointer-events-none" />
+                  <input
+                    type="text"
+                    placeholder="Search projects..."
+                    className="w-full pl-9 pr-3 py-1.5 bg-[#161f31] border border-slate-700/80 rounded-full text-xs text-white placeholder-slate-400 focus:outline-none focus:border-teal-400 transition-colors"
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' && e.currentTarget.value) {
+                        router.push('/projects?search=' + encodeURIComponent(e.currentTarget.value));
+                      }
+                    }}
+                  />
+                </div>
+              </div>
+
+              {/* Right: Search (xs) + Theme + Logout + Avatar */}
+              <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+                <button
+                  onClick={() => setMobileSearchOpen((v) => !v)}
+                  aria-label="Toggle search"
+                  className="sm:hidden w-8 h-8 rounded-full flex items-center justify-center bg-white/5 border border-white/10 hover:bg-white/10 transition-all text-slate-300 cursor-pointer"
+                >
+                  <Search className="w-4 h-4" />
+                </button>
+                <button
+                  onClick={toggleTheme}
+                  aria-label="Toggle theme"
+                  className="w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center bg-white/5 border border-white/10 hover:scale-105 transition-all text-slate-300 cursor-pointer"
+                >
+                  {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+                </button>
+                {user && (
+                  <>
+                    <button
+                      onClick={() => useAuthStore.getState().logout()}
+                      aria-label="Logout"
+                      className="w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center bg-rose-500/10 text-rose-400 border border-rose-500/20 hover:bg-rose-500/20 transition-all cursor-pointer"
+                    >
+                      <LogOut className="w-4 h-4" />
+                    </button>
+                    <Link href="/profile" className={cn("w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-[10px] sm:text-xs font-bold text-white ring-2 ring-white/10 shadow-sm overflow-hidden", !user.avatar && getAvatarColor(user.name || "U"))}>
+                      {user.avatar ? (
+                        <img src={user.avatar} alt={user.name} className="w-full h-full object-cover" />
+                      ) : (
+                        getInitials(user.name || "U")
+                      )}
+                    </Link>
+                  </>
+                )}
+              </div>
             </div>
+
+            {mobileSearchOpen && (
+              <div className="sm:hidden px-3 pb-2.5">
+                <div className="relative">
+                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-500 pointer-events-none" />
+                  <input
+                    type="text"
+                    autoFocus
+                    placeholder="Search resources, projects..."
+                    className="w-full pl-9 pr-3 py-2 bg-[#161f31] border border-slate-700/80 rounded-xl text-xs text-white placeholder-slate-400 focus:outline-none focus:border-teal-400"
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' && e.currentTarget.value) {
+                        router.push('/projects?search=' + encodeURIComponent(e.currentTarget.value));
+                        setMobileSearchOpen(false);
+                      }
+                    }}
+                  />
+                </div>
+              </div>
+            )}
           </div>
 
           {/* Desktop Top Navbar */}
-          <div className="hidden md:flex items-center justify-between px-8 py-5 border-b border-white/5 bg-[#0d131f]/90 border-b border-slate-800/90 backdrop-blur-md sticky top-0 z-[100]">
+          <div className="hidden lg:flex items-center justify-between px-8 py-5 border-b border-slate-800/90 bg-[#0d131f]/90 backdrop-blur-md sticky top-0 z-[100]">
             {/* Search Bar */}
             <div className="relative w-96">
               <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">

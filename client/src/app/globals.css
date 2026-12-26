@@ -40,6 +40,22 @@
   }
 }
 
+@utility no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
 /* Smooth transitions only on interactive elements (not global * which kills mobile perf) */
 a, button, input, textarea, select,
 [role="button"], [class*="hover:"] {

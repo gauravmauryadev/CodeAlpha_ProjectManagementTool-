@@ -115,15 +115,15 @@ export default function TeamsPage() {
 
   return (
     <AppShell>
-      <div className="h-full flex flex-col overflow-hidden">
+      <div className="h-full flex flex-col overflow-y-auto custom-scrollbar">
         {/* Header Content */}
-        <div className="px-6 md:px-10 pt-8 pb-6 shrink-0">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-8">
+        <div className="px-4 sm:px-6 md:px-10 pt-5 md:pt-8 pb-5 md:pb-6 shrink-0">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 sm:gap-6 mb-6 sm:mb-8">
             <div className="max-w-2xl">
-              <h1 className="text-[32px] md:text-[40px] font-extrabold tracking-tight text-white mb-2">
+              <h1 className="text-2xl sm:text-[32px] md:text-[40px] font-extrabold tracking-tight text-white mb-1 sm:mb-2">
                 Team Management
               </h1>
-              <p className="text-[14px] md:text-[15px] font-medium text-slate-400 leading-relaxed">
+              <p className="text-[13px] sm:text-[14px] md:text-[15px] font-medium text-slate-400 leading-relaxed">
                 Oversee your elite engineering unit. Monitor individual performance velocity, project allocation, and team synergy in real-time.
               </p>
             </div>
@@ -140,21 +140,21 @@ export default function TeamsPage() {
                   +12
                 </div>
               </div>
-              <button onClick={() => window.location.href = '/projects'} className="h-11 px-5 rounded-xl bg-[#6c61f8] hover:bg-[#5b52f6] text-white text-[13px] font-bold flex items-center gap-2 transition-all shadow-lg shadow-indigo-500/25">
+              <button onClick={() => window.location.href = '/projects'} className="h-10 sm:h-11 px-4 sm:px-5 rounded-xl bg-[#6c61f8] hover:bg-[#5b52f6] text-white text-[13px] font-bold flex items-center justify-center gap-2 transition-all shadow-lg shadow-indigo-500/25 w-full sm:w-auto cursor-pointer">
                 <UserPlus className="w-4 h-4" /> Invite Member
               </button>
             </div>
           </div>
 
           {/* Filters & Stats Row */}
-          <div className="flex flex-col xl:flex-row justify-between gap-6 items-start xl:items-center">
+          <div className="flex flex-col xl:flex-row justify-between gap-4 sm:gap-6 items-start xl:items-center">
             {/* Filter Pills */}
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-3">
               {["All Members", "Engineering", "Product Design", "Operations", "Marketing"].map((filter, i) => (
                 <button
                   key={filter}
                   className={cn(
-                    "px-4 py-2 rounded-full text-[13px] font-bold transition-all border",
+                    "px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-[13px] font-bold transition-all border",
                     i === 0
                       ? "bg-indigo-500/10 text-indigo-400 border-indigo-500/20"
                       : "bg-[#1A1C23] text-slate-400 border-white/5 hover:bg-white/5 hover:text-slate-300"
@@ -166,7 +166,7 @@ export default function TeamsPage() {
             </div>
 
             {/* Stats Block */}
-            <div className="flex items-center gap-8 bg-[#12141D] border border-white/5 rounded-2xl px-8 py-3 shadow-xl">
+            <div className="flex items-center justify-around sm:justify-start gap-4 sm:gap-8 bg-[#12141D] border border-white/5 rounded-2xl px-4 sm:px-8 py-3 shadow-xl w-full xl:w-auto">
               <div className="flex flex-col items-center">
                 <span className="text-[10px] font-bold text-slate-500 tracking-widest uppercase mb-1">Utilization</span>
                 <span className="text-xl font-black text-white">84%</span>
@@ -188,7 +188,7 @@ export default function TeamsPage() {
         </div>
 
         {/* Main Content Area */}
-        <div className="flex-1 overflow-y-auto px-6 md:px-10 pb-10 custom-scrollbar">
+        <div className="px-4 sm:px-6 md:px-10 pb-10">
           <div className="flex flex-col xl:flex-row gap-6">
             
             {/* Members Grid */}
@@ -326,7 +326,7 @@ export default function TeamsPage() {
                   </button>
                 </div>
 
-                <div className="space-y-6 relative before:absolute before:inset-0 before:ml-[15px] before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-white/10 before:to-transparent">
+                <div className="space-y-6 relative before:absolute before:inset-0 before:ml-[15px] before:-translate-x-px before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-white/10 before:to-transparent">
                   {activityFeed.map((item, i) => (
                     <div key={i} className="relative flex items-start gap-4 group">
                       <div className="w-8 h-8 rounded-full border-2 border-[#12141D] bg-[#1a1c23] shrink-0 flex items-center justify-center z-10 overflow-hidden relative">

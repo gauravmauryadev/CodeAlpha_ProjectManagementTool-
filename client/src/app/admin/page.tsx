@@ -92,7 +92,7 @@ export default function AdminPage() {
               <Shield className="w-5 h-5 text-white" />
             </div>
             <div>
-              <h1 className="text-3xl font-black bg-gradient-to-r from-red-600 via-rose-500 to-orange-500 bg-clip-text text-transparent animate-text-gradient tracking-tight">Admin Panel</h1>
+              <h1 className="text-2xl sm:text-3xl font-black bg-gradient-to-r from-red-600 via-rose-500 to-orange-500 bg-clip-text text-transparent animate-text-gradient tracking-tight">Admin Panel</h1>
               <p className="text-slate-500 dark:text-slate-400 text-sm">Full platform control.</p>
             </div>
           </div>
@@ -123,7 +123,7 @@ export default function AdminPage() {
         {/* Table */}
         <div className="rounded-md border-2 border-transparent bg-white dark:bg-[#14112c]/45 shadow-sm overflow-hidden animate-border-pulse overflow-x-auto">
           {tab === "users" ? (
-            <table className="w-full">
+            <table className="w-full min-w-[640px]">
               <thead>
                 <tr className="border-b border-black/5 dark:border-white/5">
                   <th className="text-left px-6 py-4 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">User</th>
@@ -158,7 +158,7 @@ export default function AdminPage() {
               </tbody>
             </table>
           ) : (
-            <table className="w-full">
+            <table className="w-full min-w-[640px]">
               <thead>
                 <tr className="border-b border-black/5 dark:border-white/5">
                   <th className="text-left px-6 py-4 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Project</th>

@@ -42,20 +42,20 @@ export default function ProjectsPage() {
 
   return (
     <AppShell>
-      <div className="max-w-[1400px] mx-auto px-6 md:px-10 py-8 h-full flex flex-col">
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 md:px-10 py-5 md:py-8 h-full flex flex-col">
         {/* Header */}
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-8 shrink-0">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 sm:gap-6 mb-6 sm:mb-8 shrink-0">
           <div>
-            <h1 className="text-[32px] md:text-[40px] font-extrabold tracking-tight text-white mb-2">
+            <h1 className="text-2xl sm:text-[32px] md:text-[40px] font-extrabold tracking-tight text-white mb-1 sm:mb-2">
               Projects
             </h1>
-            <p className="text-[14px] md:text-[15px] font-medium text-zinc-400">
+            <p className="text-[13px] sm:text-[14px] md:text-[15px] font-medium text-zinc-400">
               Manage and view all your workspaces and projects.
             </p>
           </div>
           <button
             onClick={() => useProjectStore.getState().setCreateModalOpen(true)}
-            className="flex items-center gap-2 px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold transition-all shrink-0"
+            className="flex items-center justify-center gap-2 px-5 py-2.5 sm:py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold transition-all shrink-0 w-full sm:w-auto cursor-pointer"
           >
             <Plus className="w-5 h-5" />
             New Project
@@ -131,7 +131,7 @@ export default function ProjectsPage() {
                               }
                             }
                           }}
-                          className="w-8 h-8 rounded-lg hover:bg-red-500/10 flex items-center justify-center text-zinc-400 hover:text-red-500 transition-colors opacity-0 group-hover:opacity-100"
+                          className="w-8 h-8 rounded-lg hover:bg-red-500/10 flex items-center justify-center text-zinc-400 hover:text-red-500 transition-colors opacity-100 md:opacity-0 md:group-hover:opacity-100 cursor-pointer"
                         >
                           <Trash2 className="w-4 h-4" />
                         </button>

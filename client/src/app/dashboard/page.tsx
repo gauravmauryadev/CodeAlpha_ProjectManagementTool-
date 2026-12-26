@@ -158,13 +158,13 @@ export default function DashboardPage() {
 
   return (
     <AppShell>
-      <div className="max-w-[1400px] mx-auto px-6 md:px-10 py-8 relative w-full">
-        <div className="flex flex-col gap-8 w-full">
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 md:px-10 py-5 md:py-8 relative w-full">
+        <div className="flex flex-col gap-6 md:gap-8 w-full">
           
           {/* Header Row */}
           <div className="flex flex-col xl:flex-row justify-between items-start xl:items-end gap-6 w-full animate-fade-in-up">
             <div className="flex flex-col">
-              <h1 className="text-[40px] md:text-[48px] font-extrabold text-white tracking-tight leading-[1.1] mb-3">
+              <h1 className="text-[30px] sm:text-[40px] md:text-[48px] font-extrabold text-white tracking-tight leading-[1.1] mb-3">
                 {(() => { const h = new Date().getHours(); return h < 12 ? 'Good Morning' : h < 17 ? 'Good Afternoon' : 'Good Evening'; })()},<br/>{user?.name?.split(" ")[0] || "Alex"}.
               </h1>
               <p className="text-zinc-400 text-sm md:text-base max-w-md font-medium">
@@ -173,8 +173,8 @@ export default function DashboardPage() {
             </div>
             
             {/* Quick Stats */}
-            <div className="flex flex-wrap gap-4 w-full xl:w-auto">
-              <div onClick={() => router.push('/projects')} className="flex-1 min-w-[140px] flex flex-col justify-center p-5 bg-zinc-900 border border-zinc-800 rounded-2xl hover:bg-white/5 transition-colors cursor-pointer">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 w-full xl:w-auto">
+              <div onClick={() => router.push('/projects')} className="sm:min-w-[140px] flex flex-col justify-center p-4 sm:p-5 bg-zinc-900 border border-zinc-800 rounded-2xl hover:bg-white/5 transition-colors cursor-pointer">
                 <div className="flex items-center gap-2 mb-2">
                   <div className="p-1.5 rounded-lg bg-white/5 text-zinc-300">
                     <FolderKanban className="w-4 h-4"/>

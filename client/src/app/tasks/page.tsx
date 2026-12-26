@@ -89,14 +89,14 @@ export default function TasksPage() {
 
   return (
     <AppShell>
-      <div className="max-w-[1400px] mx-auto px-6 md:px-10 py-8 h-full flex flex-col">
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 md:px-10 py-5 md:py-8 h-full flex flex-col">
         {/* Header */}
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-8 shrink-0">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 sm:gap-6 mb-6 sm:mb-8 shrink-0">
           <div>
-            <h1 className="text-[32px] md:text-[40px] font-extrabold tracking-tight text-white mb-2">
+            <h1 className="text-2xl sm:text-[32px] md:text-[40px] font-extrabold tracking-tight text-white mb-1 sm:mb-2">
               All Tasks
             </h1>
-            <p className="text-[14px] md:text-[15px] font-medium text-slate-400">
+            <p className="text-[13px] sm:text-[14px] md:text-[15px] font-medium text-slate-400">
               View and manage tasks across all your projects in one place.
             </p>
           </div>

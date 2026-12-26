@@ -112,8 +112,8 @@ export default function RegisterPage() {
       </div>
 
       {/* Right: Register Form */}
-      <div className="flex-1 flex items-center justify-center p-6 bg-[#0a0e17]">
-        <div className="w-full max-w-md bg-[#111827] p-8 sm:p-9 rounded-2xl shadow-2xl border border-slate-800">
+      <div className="flex-1 flex items-center justify-center p-4 sm:p-6 bg-[#0a0e17]">
+        <div className="w-full max-w-md bg-[#111827] p-5 sm:p-8 rounded-2xl shadow-2xl border border-slate-800">
           <div className="flex items-center gap-2.5 mb-8 lg:hidden">
             <img src="/logo.svg" alt="Omnidesk" className="w-8 h-8 object-contain" />
             <span className="text-lg font-bold text-white tracking-tight">

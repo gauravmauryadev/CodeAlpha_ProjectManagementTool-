@@ -158,28 +158,28 @@ function SettingsContent() {
 
   return (
     <AppShell>
-      <div className="max-w-[1200px] mx-auto px-6 md:px-10 py-8">
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 md:px-10 py-5 md:py-8">
         {/* Header */}
-        <div className="mb-8">
-          <h1 className="text-[32px] md:text-[40px] font-extrabold tracking-tight text-white mb-2">
+        <div className="mb-6 md:mb-8">
+          <h1 className="text-2xl sm:text-[32px] md:text-[40px] font-extrabold tracking-tight text-white mb-1 sm:mb-2">
             Settings
           </h1>
-          <p className="text-[14px] md:text-[15px] font-medium text-slate-400">
+          <p className="text-[13px] sm:text-[14px] md:text-[15px] font-medium text-slate-400">
             Manage your account preferences, integrations, and workspace
             configuration.
           </p>
         </div>
 
-        <div className="flex flex-col lg:flex-row gap-8">
+        <div className="flex flex-col lg:flex-row gap-6 md:gap-8">
           {/* Sidebar Tabs */}
           <div className="lg:w-[240px] shrink-0">
-            <div className="bg-[#12141D] border border-white/5 rounded-[20px] p-3 space-y-1 sticky top-6">
+            <div className="bg-[#12141D] border border-white/5 rounded-[18px] sm:rounded-[20px] p-2 sm:p-3 flex lg:flex-col gap-1.5 overflow-x-auto no-scrollbar lg:sticky lg:top-6">
               {tabs.map((tab) => (
                 <button
                   key={tab.key}
                   onClick={() => setActiveTab(tab.key)}
                   className={cn(
-                    "w-full flex items-center gap-3 px-4 py-3 rounded-xl text-[13px] font-bold transition-all",
+                    "shrink-0 lg:w-full flex items-center gap-2.5 sm:gap-3 px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-xl text-xs sm:text-[13px] font-bold transition-all whitespace-nowrap cursor-pointer",
                     activeTab === tab.key
                       ? "bg-indigo-500/10 text-indigo-400 border border-indigo-500/20"
                       : "text-slate-400 hover:bg-white/5 hover:text-slate-300 border border-transparent"
@@ -196,8 +196,8 @@ function SettingsContent() {
           <div className="flex-1 min-w-0">
             {/* Profile Tab */}
             {activeTab === "profile" && (
-              <div className="bg-[#12141D] border border-white/5 rounded-[24px] p-6 md:p-8 shadow-xl">
-                <h3 className="text-[18px] font-bold text-white mb-6">
+              <div className="bg-[#12141D] border border-white/5 rounded-[20px] sm:rounded-[24px] p-5 sm:p-6 md:p-8 shadow-xl">
+                <h3 className="text-[16px] sm:text-[18px] font-bold text-white mb-6">
                   Profile Information
                 </h3>
 
@@ -216,7 +216,7 @@ function SettingsContent() {
 
                 <form onSubmit={handleSave} className="space-y-6">
                   {/* Avatar */}
-                  <div className="flex items-center gap-5">
+                  <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-5">
                     <div className="w-20 h-20 rounded-2xl overflow-hidden bg-[#161925] border border-white/5 shrink-0">
                       {avatar ? (
                         <img

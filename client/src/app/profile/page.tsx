@@ -116,16 +116,16 @@ function ProfileContent() {
 
   return (
     <AppShell>
-      <div className="max-w-[1200px] mx-auto px-4 md:px-8 py-8 md:py-10">
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 md:px-8 py-6 md:py-10">
         
         {/* Top Profile Card */}
-        <div className="bg-[#12141D] border border-white/5 rounded-[24px] p-6 md:p-8 mb-8 shadow-xl flex flex-col md:flex-row gap-6 relative overflow-hidden">
+        <div className="bg-[#12141D] border border-white/5 rounded-[20px] sm:rounded-[24px] p-5 sm:p-6 md:p-8 mb-6 md:mb-8 shadow-xl flex flex-col md:flex-row items-center md:items-start text-center md:text-left gap-6 relative overflow-hidden">
           {/* Avatar Section */}
           <div className="relative shrink-0">
             {user?.avatar || avatar ? (
-              <img src={user?.avatar || avatar} alt={user?.name || "Avatar"} className="w-32 h-32 md:w-40 md:h-40 rounded-[24px] object-cover border border-white/10 shadow-2xl" />
+              <img src={user?.avatar || avatar} alt={user?.name || "Avatar"} className="w-24 h-24 sm:w-32 sm:h-32 md:w-40 md:h-40 rounded-[20px] sm:rounded-[24px] object-cover border border-white/10 shadow-2xl" />
             ) : (
-              <div className={cn("w-32 h-32 md:w-40 md:h-40 rounded-[24px] flex items-center justify-center text-4xl font-bold text-white border border-white/10 shadow-2xl", getAvatarColor(user?.name || "U"))}>
+              <div className={cn("w-24 h-24 sm:w-32 sm:h-32 md:w-40 md:h-40 rounded-[20px] sm:rounded-[24px] flex items-center justify-center text-3xl sm:text-4xl font-bold text-white border border-white/10 shadow-2xl", getAvatarColor(user?.name || "U"))}>
                 {getInitials(user?.name || "User")}
               </div>
             )}
@@ -135,34 +135,34 @@ function ProfileContent() {
           </div>
           
           {/* Info Section */}
-          <div className="flex-1 min-w-0">
+          <div className="flex-1 min-w-0 w-full">
             <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-4">
-              <div>
-                <h1 className="text-[26px] md:text-[32px] font-extrabold text-white tracking-tight leading-tight truncate">
+              <div className="min-w-0">
+                <h1 className="text-2xl sm:text-[26px] md:text-[32px] font-extrabold text-white tracking-tight leading-tight truncate">
                   {user?.name}
                 </h1>
-                <p className="text-[13px] font-medium text-slate-400 mt-1">
+                <p className="text-[12px] sm:text-[13px] font-medium text-slate-400 mt-1 break-all">
                   {user?.role || "Principal System Architect"} • {user?.email}
                 </p>
               </div>
-              <div className="flex items-center gap-3">
+              <div className="flex items-center justify-center md:justify-start gap-3 shrink-0">
                 <button 
                   onClick={() => setIsEditModalOpen(true)}
-                  className="px-5 py-2 rounded-full bg-[#6c61f8] hover:bg-[#5b52f6] text-white text-[13px] font-bold transition-all shadow-lg shadow-indigo-500/25"
+                  className="px-4 sm:px-5 py-2 rounded-full bg-[#6c61f8] hover:bg-[#5b52f6] text-white text-[13px] font-bold transition-all shadow-lg shadow-indigo-500/25 cursor-pointer"
                 >
                   Edit Profile
                 </button>
-                <button onClick={() => { navigator.clipboard.writeText(window.location.href); alert('Profile link copied to clipboard!'); }} className="px-5 py-2 rounded-full bg-white/5 border border-white/10 hover:bg-white/10 text-white text-[13px] font-bold transition-all">
+                <button onClick={() => { navigator.clipboard.writeText(window.location.href); alert('Profile link copied to clipboard!'); }} className="px-4 sm:px-5 py-2 rounded-full bg-white/5 border border-white/10 hover:bg-white/10 text-white text-[13px] font-bold transition-all cursor-pointer">
                   Share
                 </button>
               </div>
             </div>
 
-            <p className="text-[14px] text-slate-300 leading-relaxed font-medium max-w-3xl mb-8">
+            <p className="text-[13px] sm:text-[14px] text-slate-300 leading-relaxed font-medium max-w-3xl mb-6 md:mb-8 mx-auto md:mx-0">
               Pioneering distributed systems at Omnidesk. Focused on building high-performance, resilient cloud architectures. Obsessed with minimalist design and developer experience. Leading the core infrastructure team for Project Horizon.
             </p>
 
-            <div className="flex items-center gap-8 md:gap-12">
+            <div className="flex items-center justify-center md:justify-start gap-6 sm:gap-8 md:gap-12">
               <div>
                 <div className="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1">Projects</div>
                 <div className="text-[18px] font-black text-white">{projects.length}</div>
@@ -187,7 +187,7 @@ function ProfileContent() {
             {/* Achievements Card */}
             <div className="bg-[#12141D] border border-white/5 rounded-[24px] p-6 md:p-8 shadow-xl">
               <h3 className="text-[12px] font-black text-white uppercase tracking-widest mb-6">Achievements</h3>
-              <div className="grid grid-cols-3 gap-4 mb-6">
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 mb-6">
                 <div className="flex flex-col items-center gap-2">
                   <div className="w-14 h-14 rounded-2xl bg-white/5 border border-white/5 flex items-center justify-center shadow-inner">
                     <Rocket className="w-6 h-6 text-indigo-400" />
@@ -306,7 +306,7 @@ function ProfileContent() {
                 </span>
               </div>
 
-              <div className="grid grid-cols-3 gap-4 mb-8">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mb-6 sm:mb-8">
                 <div className="bg-[#161925] border border-white/5 rounded-[16px] p-5">
                   <div className="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-2">Current Balance</div>
                   <div className="text-[24px] font-black text-white">$0.00</div>
