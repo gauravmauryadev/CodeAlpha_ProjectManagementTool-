@@ -2,7 +2,7 @@ import { io, Socket } from "socket.io-client";
 
 const isProd = typeof window !== "undefined" && (window.location.hostname.includes("onrender.com") || window.location.hostname.includes("vercel.app"));
 const SOCKET_URL = process.env.NEXT_PUBLIC_SOCKET_URL || 
-  (isProd ? "https://codealpha-projectmanagementtool-0rio.onrender.com" : "http://localhost:5000");
+  (isProd ? "https://omnidesk-api-3fyf.onrender.com" : "http://localhost:5000");
 
 let socket: Socket | null = null;
 

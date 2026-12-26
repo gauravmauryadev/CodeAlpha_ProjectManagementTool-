@@ -1,9 +1,21 @@
- <div align="center">
+<div align="center">
   <img src="./client/public/logo-concepts/logo-3-wordmark.jpg" alt="Omnidesk Logo" width="460" />
   <h1>Omnidesk</h1>
   <p><strong>Collaborative Project Management &amp; Real-Time Team Workspace SaaS</strong></p>
   <p>Built for the <strong>CodeAlpha Full Stack Development Internship</strong> (Task 3)</p>
+  <p>
+    <a href="https://omnidesk-mu-flax.vercel.app"><strong>Live App (Vercel)</strong></a>
+    &nbsp;•&nbsp;
+    <a href="https://omnidesk-api-3fyf.onrender.com/api/health"><strong>Backend API Health (Render)</strong></a>
+  </p>
 </div>
+
+---
+
+## Live Deployment
+
+- **Frontend (Vercel):** https://omnidesk-mu-flax.vercel.app
+- **Backend API &amp; Socket.io (Render):** https://omnidesk-api-3fyf.onrender.com
 
 ---
 
