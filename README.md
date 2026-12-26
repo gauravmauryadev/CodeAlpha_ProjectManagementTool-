@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="./client/public/logo.png" alt="Omnidesk Logo" width="110" />
+  <img src="./client/public/logo-concepts/logo-3-wordmark.jpg" alt="Omnidesk Logo" width="460" />
   <h1>Omnidesk</h1>
   <p><strong>Collaborative Project Management &amp; Real-Time Team Workspace SaaS</strong></p>
   <p>Built for the <strong>CodeAlpha Full Stack Development Internship</strong> (Task 3)</p>
